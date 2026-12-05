@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { once } from "node:events";
+import app from "../src/app.js";
+
+let server;
+let baseUrl;
+
+before(async () => {
+    server = app.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    baseUrl = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+    if (server) {
+        await new Promise((resolve) => server.close(resolve));
+    }
+});
+
+function request(path, options) {
+    return fetch(`${baseUrl}${path}`, options);
+}
+
+function jsonRequest(method, body) {
+    return {
+        method,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body)
+    };
+}
+
+test("health and about endpoints return UEFA Tournament Hub metadata", async () => {
+    const healthResponse = await request("/api/health");
+    assert.equal(healthResponse.status, 200);
+    assert.deepEqual(await healthResponse.json(), {
+        status: "ok",
+        message: "Server is healthy"
+    });
+
+    const aboutResponse = await request("/api/about");
+    assert.equal(aboutResponse.status, 200);
+    assert.deepEqual(await aboutResponse.json(), {
+        project: "uefa-tournament-hub",
+        version: "1.0.0"
+    });
+});
+
+test("invalid auth inputs, unauthenticated requests, and unknown routes return JSON errors", async () => {
+    const invalidRegistration = await request(
+        "/api/auth/register",
+        jsonRequest("POST", {})
+    );
+    assert.equal(invalidRegistration.status, 400);
+
+    const shortPassword = await request(
+        "/api/auth/register",
+        jsonRequest("POST", {
+            name: "Pratik",
+            email: "pratik@example.com",
+            password: "short"
+        })
+    );
+    assert.equal(shortPassword.status, 400);
+
+    const invalidLogin = await request(
+        "/api/auth/login",
+        jsonRequest("POST", { email: "pratik@example.com" })
+    );
+    assert.equal(invalidLogin.status, 400);
+
+    const meUnauth = await request("/api/auth/me");
+    assert.equal(meUnauth.status, 401);
+    assert.deepEqual(await meUnauth.json(), {
+        message: "Authentication required"
+    });
+
+    const logoutResponse = await request("/api/auth/logout", { method: "POST" });
+    assert.equal(logoutResponse.status, 200);
+    assert.deepEqual(await logoutResponse.json(), {
+        message: "Logged out successfully"
+    });
+
+    const invalidJson = await request("/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: "{invalid"
+    });
+    assert.equal(invalidJson.status, 400);
+    assert.equal((await invalidJson.json()).message, "Invalid JSON in request body");
+
+    const missingRoute = await request("/unknown-route");
+    assert.equal(missingRoute.status, 404);
+    assert.deepEqual(await missingRoute.json(), { message: "Route not found" });
+});
