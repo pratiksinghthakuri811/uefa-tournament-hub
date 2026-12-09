@@ -1,6 +1,7 @@
 import "dotenv/config";
 import cookieParser from "cookie-parser";
 import express from "express";
+import { corsMiddleware } from "./middleware/corsMiddleware.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import logger from "./middleware/logger.js";
 import { notFound } from "./middleware/notFound.js";
@@ -8,6 +9,7 @@ import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
+app.use(corsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);

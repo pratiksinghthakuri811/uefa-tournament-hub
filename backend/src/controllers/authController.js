@@ -14,7 +14,8 @@ function publicUser(user) {
         id: user.id,
         name: user.name,
         email: user.email,
-        role: user.role
+        role: user.role,
+        favoriteClub: user.favorite_club ?? null
     };
 }
 
@@ -29,6 +30,7 @@ export async function register(req, res) {
 
     const name = req.body.name.trim();
     const email = req.body.email.trim().toLowerCase();
+    const favoriteClub = req.body.favoriteClub?.trim() || null;
     const existingUser = await findByEmail(email);
     if (existingUser) {
         throw new AppError("Email already registered", 409);
@@ -36,10 +38,10 @@ export async function register(req, res) {
 
     const passwordHash = await bcrypt.hash(req.body.password, 10);
     try {
-        const user = await createUser(name, email, passwordHash);
+        const user = await createUser(name, email, passwordHash, favoriteClub);
         return res.status(201).json({
             message: "Registered successfully",
-            user
+            user: publicUser(user)
         });
     } catch (error) {
         if (error.code === "23505") {
@@ -86,6 +88,6 @@ export function logout(req, res) {
  */
 export function getCurrentUser(req, res) {
     return res.json({
-        user: req.user
+        user: publicUser(req.user)
     });
 }

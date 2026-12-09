@@ -1,6 +1,6 @@
 import pool from "../config/db.js";
 
-const PUBLIC_COLUMNS = "id, name, email, role, created_at";
+const PUBLIC_COLUMNS = "id, name, email, role, favorite_club, created_at";
 
 /**
  * Creates the users authentication table for UEFA Tournament Hub if it does not exist.
@@ -14,8 +14,13 @@ export async function createUsersTable() {
             password_hash TEXT NOT NULL,
             role VARCHAR(20) NOT NULL DEFAULT 'fan'
                 CHECK (role IN ('admin', 'fan')),
+            favorite_club VARCHAR(100),
             created_at TIMESTAMP NOT NULL DEFAULT NOW()
         )
+    `);
+    await pool.query(`
+        ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS favorite_club VARCHAR(100)
     `);
 }
 
@@ -44,12 +49,12 @@ export async function findById(id) {
 /**
  * Inserts a new user account with the default 'fan' role and returns public columns.
  */
-export async function createUser(name, email, passwordHash) {
+export async function createUser(name, email, passwordHash, favoriteClub = null) {
     const result = await pool.query(
-        `INSERT INTO users (name, email, password_hash)
-         VALUES ($1, $2, $3)
+        `INSERT INTO users (name, email, password_hash, favorite_club)
+         VALUES ($1, $2, $3, $4)
          RETURNING ${PUBLIC_COLUMNS}`,
-        [name, email, passwordHash]
+        [name, email, passwordHash, favoriteClub]
     );
     return result.rows[0];
 }
