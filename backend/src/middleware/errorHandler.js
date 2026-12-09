@@ -7,7 +7,13 @@ export function errorHandler(err, req, res, next) {
     }
 
     const invalidJson = err.type === "entity.parse.failed";
-    const status = invalidJson ? 400 : (err.statusCode || err.status || 500);
+    const duplicateKey = err.code === "23505";
+    const status = invalidJson
+        ? 400
+        : duplicateKey
+            ? 409
+            : (err.statusCode || err.status || 500);
+
     if (status >= 500) {
         console.error(err);
     }
@@ -17,6 +23,8 @@ export function errorHandler(err, req, res, next) {
             ? "Internal server error"
             : invalidJson
                 ? "Invalid JSON in request body"
-                : err.message
+                : duplicateKey
+                    ? "Record already exists"
+                    : err.message
     });
 }

@@ -31,3 +31,20 @@ export async function authenticate(req, res, next) {
     req.user = user;
     next();
 }
+
+/**
+ * Restricts route access to users carrying one of the permitted roles.
+ */
+export function authorize(...allowedRoles) {
+    return (req, res, next) => {
+        if (!req.user) {
+            throw new AppError("Authentication required", 401);
+        }
+
+        if (!allowedRoles.includes(req.user.role)) {
+            throw new AppError("Insufficient permissions for this resource", 403);
+        }
+
+        next();
+    };
+}

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ucl-bg: #090d14;
+  --color-ucl-surface: #121722;
+  --color-ucl-surface-elevated: #171e2c;
+  --color-ucl-input: #1b2231;
+  --color-ucl-border: #252d3f;
+  --color-ucl-gold: #ecc34d;
+  --color-ucl-gold-hover: #f5d061;
+  --color-ucl-gold-muted: #c8a237;
+  --color-ucl-navy: #0f172a;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-ucl-bg);
+  color: #f8fafc;
+}

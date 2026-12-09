@@ -4,7 +4,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Validates registration input fields and returns an error message or null.
  */
 export function validateRegistration(body) {
-    const { name, email, password } = body ?? {};
+    const { name, email, password, favoriteClub } = body ?? {};
 
     if (
         typeof name !== "string" ||
@@ -22,6 +22,13 @@ export function validateRegistration(body) {
     }
     if (password.length < 8 || password.length > 72) {
         return "Password must be between 8 and 72 characters";
+    }
+    if (
+        favoriteClub !== undefined &&
+        favoriteClub !== null &&
+        (typeof favoriteClub !== "string" || favoriteClub.trim().length > 100)
+    ) {
+        return "Favorite club must be at most 100 characters";
     }
 
     return null;

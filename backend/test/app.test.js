@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { once } from "node:events";
 import app from "../src/app.js";
+import { authorize } from "../src/middleware/authMiddleware.js";
+import { errorHandler } from "../src/middleware/errorHandler.js";
 
 let server;
 let baseUrl;
@@ -92,4 +94,46 @@ test("invalid auth inputs, unauthenticated requests, and unknown routes return J
     const missingRoute = await request("/unknown-route");
     assert.equal(missingRoute.status, 404);
     assert.deepEqual(await missingRoute.json(), { message: "Route not found" });
+});
+
+test("backend middleware sets CORS headers, enforces role authorization, and formats DB conflicts", async () => {
+    const corsResponse = await request("/api/health", {
+        headers: { Origin: "http://localhost:5173" }
+    });
+    assert.equal(corsResponse.status, 200);
+    assert.equal(corsResponse.headers.get("access-control-allow-origin"), "http://localhost:5173");
+    assert.equal(corsResponse.headers.get("access-control-allow-credentials"), "true");
+
+    const adminOnly = authorize("admin");
+    assert.throws(
+        () => adminOnly({}, {}, () => {}),
+        { message: "Authentication required", statusCode: 401 }
+    );
+    assert.throws(
+        () => adminOnly({ user: { role: "fan" } }, {}, () => {}),
+        { message: "Insufficient permissions for this resource", statusCode: 403 }
+    );
+
+    let passed = false;
+    adminOnly({ user: { role: "admin" } }, {}, () => {
+        passed = true;
+    });
+    assert.equal(passed, true);
+
+    let statusCode;
+    let payload;
+    const mockRes = {
+        headersSent: false,
+        status(code) {
+            statusCode = code;
+            return this;
+        },
+        json(body) {
+            payload = body;
+            return this;
+        }
+    };
+    errorHandler({ code: "23505" }, {}, mockRes, () => {});
+    assert.equal(statusCode, 409);
+    assert.deepEqual(payload, { message: "Record already exists" });
 });
