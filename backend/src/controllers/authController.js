@@ -15,7 +15,8 @@ function publicUser(user) {
         name: user.name,
         email: user.email,
         role: user.role,
-        favoriteClub: user.favorite_club ?? null
+        favoriteClub: user.favorite_club ?? null,
+        createdAt: user.created_at ?? null
     };
 }
 

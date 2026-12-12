@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { once } from "node:events";
 import app from "../src/app.js";
+import { getCurrentUser } from "../src/controllers/authController.js";
 import { authorize } from "../src/middleware/authMiddleware.js";
 import { errorHandler } from "../src/middleware/errorHandler.js";
 
@@ -136,4 +137,35 @@ test("backend middleware sets CORS headers, enforces role authorization, and for
     errorHandler({ code: "23505" }, {}, mockRes, () => {});
     assert.equal(statusCode, 409);
     assert.deepEqual(payload, { message: "Record already exists" });
+
+    let currentUserPayload;
+    const createdAt = new Date("2026-12-12T14:00:00.000Z");
+    getCurrentUser(
+        {
+            user: {
+                id: 1,
+                name: "Pratik",
+                email: "pratik@example.com",
+                role: "fan",
+                favorite_club: "Real Madrid",
+                created_at: createdAt
+            }
+        },
+        {
+            json(body) {
+                currentUserPayload = body;
+                return this;
+            }
+        }
+    );
+    assert.deepEqual(currentUserPayload, {
+        user: {
+            id: 1,
+            name: "Pratik",
+            email: "pratik@example.com",
+            role: "fan",
+            favoriteClub: "Real Madrid",
+            createdAt
+        }
+    });
 });
