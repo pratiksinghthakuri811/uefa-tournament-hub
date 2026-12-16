@@ -3,8 +3,11 @@ import { after, before, test } from "node:test";
 import { once } from "node:events";
 import app from "../src/app.js";
 import { getCurrentUser } from "../src/controllers/authController.js";
+import { createClub, deleteClub, updateClub } from "../src/controllers/clubController.js";
+import { updateUserRole } from "../src/controllers/userController.js";
 import { authorize } from "../src/middleware/authMiddleware.js";
 import { errorHandler } from "../src/middleware/errorHandler.js";
+import { validateClub, validateRegistration } from "../src/utils/validator.js";
 
 let server;
 let baseUrl;
@@ -168,4 +171,68 @@ test("backend middleware sets CORS headers, enforces role authorization, and for
             createdAt
         }
     });
+});
+
+test("clubs and users endpoints enforce authentication, validation, and admin RBAC", async () => {
+    const clubsUnauth = await request("/api/clubs");
+    assert.equal(clubsUnauth.status, 401);
+    assert.deepEqual(await clubsUnauth.json(), {
+        message: "Authentication required"
+    });
+
+    const usersUnauth = await request("/api/users");
+    assert.equal(usersUnauth.status, 401);
+
+    assert.equal(
+        validateRegistration({
+            name: "Pratik",
+            email: "pratik@example.com",
+            password: "passwordonly"
+        }),
+        "Password must include at least one number"
+    );
+
+    assert.equal(
+        validateClub({
+            name: "R",
+            shortCode: "RMA",
+            country: "Spain",
+            stadium: "Bernabeu",
+            uclTitles: 15,
+            foundedYear: 1902,
+            status: "Quarter-Final"
+        }),
+        "Club name must be between 2 and 100 characters"
+    );
+
+    assert.equal(
+        validateClub({
+            name: "Real Madrid",
+            shortCode: "RMA",
+            country: "Spain",
+            stadium: "Santiago Bernabeu",
+            manager: "Carlo Ancelotti",
+            uclTitles: 15,
+            foundedYear: 1902,
+            status: "Quarter-Final"
+        }),
+        null
+    );
+
+    await assert.rejects(
+        () => createClub({ body: {}, user: { id: 1 } }, {}),
+        { statusCode: 400 }
+    );
+    await assert.rejects(
+        () => updateClub({ params: { id: "abc" }, body: {} }, {}),
+        { message: "Invalid club id", statusCode: 400 }
+    );
+    await assert.rejects(
+        () => deleteClub({ params: { id: "0" } }, {}),
+        { message: "Invalid club id", statusCode: 400 }
+    );
+    await assert.rejects(
+        () => updateUserRole({ params: { id: "1" }, body: { role: "fan" }, user: { id: 1 } }, {}),
+        { message: "You cannot demote your own active admin account", statusCode: 400 }
+    );
 });

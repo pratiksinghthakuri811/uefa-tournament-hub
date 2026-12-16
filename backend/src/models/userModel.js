@@ -58,3 +58,41 @@ export async function createUser(name, email, passwordHash, favoriteClub = null)
     );
     return result.rows[0];
 }
+
+/**
+ * Ensures the configured admin account exists and holds the 'admin' role.
+ */
+export async function upsertAdmin(name, email, passwordHash) {
+    const result = await pool.query(
+        `INSERT INTO users (name, email, password_hash, role, favorite_club)
+         VALUES ($1, $2, $3, 'admin', 'Real Madrid')
+         ON CONFLICT (email) DO UPDATE SET role = 'admin'
+         RETURNING ${PUBLIC_COLUMNS}`,
+        [name, email, passwordHash]
+    );
+    return result.rows[0];
+}
+
+/**
+ * Lists all registered users (public columns only) ordered by ID.
+ */
+export async function findAllUsers() {
+    const result = await pool.query(
+        `SELECT ${PUBLIC_COLUMNS} FROM users ORDER BY id ASC`
+    );
+    return result.rows;
+}
+
+/**
+ * Updates a user's RBAC role and returns the updated public record.
+ */
+export async function updateRole(id, role) {
+    const result = await pool.query(
+        `UPDATE users
+         SET role = $1
+         WHERE id = $2
+         RETURNING ${PUBLIC_COLUMNS}`,
+        [role, id]
+    );
+    return result.rows[0] ?? null;
+}

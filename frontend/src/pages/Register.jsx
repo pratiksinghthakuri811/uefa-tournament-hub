@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Flame, Mail, Sparkles, Trophy } from "lucide-react";
+import { Mail } from "lucide-react";
 import Container from "../components/layout/Container";
 import AuthCard from "../components/auth/AuthCard";
 import Alert from "../components/ui/Alert";
@@ -23,35 +23,16 @@ const uclClubs = [
   { value: "Manchester United", label: "Manchester United (3 Trophies)" },
   { value: "Juventus", label: "Juventus (2 Trophies)" },
   { value: "Chelsea", label: "Chelsea (2 Trophies)" },
-  { value: "Porto", label: "Porto (2 Trophies)" },
+  { value: "Manchester City", label: "Manchester City (1 Trophy)" },
+  { value: "Arsenal", label: "Arsenal (Contender)" },
   { value: "Other Club", label: "Other European Club" },
 ];
 
 const promoHighlights = [
-  {
-    icon: Trophy,
-    text: "Track club trophy rankings from Real Madrid to Porto",
-  },
-  {
-    icon: Flame,
-    text: "Live Golden Boot probability & goal-per-90 projections",
-  },
-  {
-    icon: Sparkles,
-    text: "Unlock matchday trivia badges & supporter streaks",
-  },
+  "Browse and filter the PostgreSQL UEFA Clubs Directory",
+  "Lock in Golden Boot projections & follow scoring per 90",
+  "Save matchday trivia scores & supporter dashboard state",
 ];
-
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M21.35 11.1H12v2.92h5.35c-.23 1.44-1.67 4.22-5.35 4.22-3.22 0-5.85-2.66-5.85-5.94s2.63-5.94 5.85-5.94c1.83 0 3.06.78 3.76 1.45l2.56-2.48C16.68 3.82 14.55 2.9 12 2.9 6.98 2.9 2.9 6.98 2.9 12s4.08 9.1 9.1 9.1c5.25 0 8.73-3.69 8.73-8.89 0-.6-.06-1.05-.14-1.11Z"
-      />
-    </svg>
-  );
-}
 
 export default function Register() {
   const { register } = useAuth();
@@ -62,11 +43,11 @@ export default function Register() {
     email: "",
     favoriteClub: "Real Madrid",
     password: "",
-    acceptedTerms: true,
+    confirmPassword: "",
+    acceptedTerms: false,
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
-  const [infoMessage, setInfoMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
@@ -75,12 +56,14 @@ export default function Register() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
-    setInfoMessage("");
 
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
@@ -103,55 +86,52 @@ export default function Register() {
   }
 
   return (
-    <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-14">
+    <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
-        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="relative overflow-hidden rounded-2xl border border-ucl-border bg-ucl-surface shadow-2xl shadow-black/50 lg:col-span-6">
-            <div className="relative min-h-[470px] sm:min-h-[560px]">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface lg:col-span-5">
+            <div className="relative min-h-[440px] sm:min-h-[540px]">
               <img
                 src={registerTrophy}
                 alt="Most UEFA Champions League Titles club ranking and silver trophy"
                 className="absolute inset-0 h-full w-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg via-ucl-bg/75 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg via-ucl-bg/80 to-transparent" />
 
-              <div className="relative flex h-full min-h-[470px] flex-col justify-end p-6 sm:min-h-[560px] sm:p-8">
-                <div className="mt-6">
-                  <div className="border-l-4 border-ucl-gold pl-4">
-                    <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
-                      Join the Tournament Hub.
-                    </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                      Save your Champions League quiz streaks, pick your Golden
-                      Boot favorite, and follow Europe&apos;s most decorated
-                      clubs.
-                    </p>
-                  </div>
-
-                  <ul className="mt-5 space-y-2.5">
-                    {promoHighlights.map(({ icon: Icon, text }) => (
-                      <li
-                        key={text}
-                        className="flex items-center gap-2.5 text-xs text-slate-200"
-                      >
-                        <Icon
-                          className="h-3.5 w-3.5 shrink-0 text-ucl-gold"
-                          aria-hidden="true"
-                        />
-                        <span>{text}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div className="relative flex h-full min-h-[440px] flex-col justify-end p-6 sm:min-h-[540px]">
+                <div className="border-l-4 border-ucl-gold pl-4">
+                  <p className="text-[11px] font-bold tracking-widest text-ucl-gold uppercase">
+                    Supporter Onboarding
+                  </p>
+                  <h2 className="mt-1 text-2xl font-extrabold leading-tight text-white">
+                    Join the Broadcast Hub.
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    New accounts start with the <strong className="text-white">fan</strong> role.
+                    Administrators can manage club records and user roles.
+                  </p>
                 </div>
+
+                <ul className="mt-5 space-y-2 border-t border-ucl-border/80 pt-4">
+                  {promoHighlights.map((text) => (
+                    <li
+                      key={text}
+                      className="flex items-start gap-2 text-xs text-slate-200"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ucl-gold" />
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <AuthCard
               eyebrow="Fan Registration"
               title="Create Fan Account"
-              subtitle="Set up your profile in under a minute."
+              subtitle="All fields are validated before creating your PostgreSQL profile."
               footer={
                 <>
                   Already have an account?{" "}
@@ -167,34 +147,35 @@ export default function Register() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-3.5"
               >
                 <Alert>{serverError}</Alert>
-                <Alert type="info">{infoMessage}</Alert>
 
-                <Input
-                  id="name"
-                  name="name"
-                  label="Display name"
-                  placeholder="e.g. Jude Bellingham"
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  error={errors.name}
-                />
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <Input
+                    id="name"
+                    name="name"
+                    label="Display name"
+                    placeholder="e.g. Jude Bellingham"
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    error={errors.name}
+                  />
 
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  label="Email address"
-                  placeholder="supporter@uclhub.com"
-                  autoComplete="email"
-                  icon={Mail}
-                  value={form.email}
-                  onChange={handleChange}
-                  error={errors.email}
-                />
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    label="Email address"
+                    placeholder="supporter@uclhub.com"
+                    autoComplete="email"
+                    icon={Mail}
+                    value={form.email}
+                    onChange={handleChange}
+                    error={errors.email}
+                  />
+                </div>
 
                 <Select
                   id="favoriteClub"
@@ -206,17 +187,30 @@ export default function Register() {
                   error={errors.favoriteClub}
                 />
 
-                <PasswordInput
-                  id="password"
-                  name="password"
-                  label="Password"
-                  placeholder="Create a password"
-                  autoComplete="new-password"
-                  hint="Minimum 8 characters with at least one number"
-                  value={form.password}
-                  onChange={handleChange}
-                  error={errors.password}
-                />
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <PasswordInput
+                    id="password"
+                    name="password"
+                    label="Password"
+                    placeholder="Create a password"
+                    autoComplete="new-password"
+                    hint="Min 8 chars & at least 1 number"
+                    value={form.password}
+                    onChange={handleChange}
+                    error={errors.password}
+                  />
+
+                  <PasswordInput
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    label="Confirm password"
+                    placeholder="Repeat password"
+                    autoComplete="new-password"
+                    value={form.confirmPassword}
+                    onChange={handleChange}
+                    error={errors.confirmPassword}
+                  />
+                </div>
 
                 <div>
                   <label className="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
@@ -258,28 +252,6 @@ export default function Register() {
                   disabled={submitting}
                 >
                   {submitting ? "Creating Fan Account..." : "Create Fan Account"}
-                </Button>
-
-                <div className="relative my-1 flex items-center justify-center">
-                  <div className="h-px w-full bg-ucl-border" />
-                  <span className="bg-ucl-surface px-3 text-[11px] font-medium text-slate-500 uppercase">
-                    OR
-                  </span>
-                  <div className="h-px w-full bg-ucl-border" />
-                </div>
-
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className="w-full"
-                  onClick={() =>
-                    setInfoMessage(
-                      "Google Sign-Up is not configured for this local academic build. Please register using the form above.",
-                    )
-                  }
-                >
-                  <GoogleMark />
-                  <span>Sign Up with Google</span>
                 </Button>
               </form>
             </AuthCard>

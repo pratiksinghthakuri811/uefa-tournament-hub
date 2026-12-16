@@ -1,136 +1,95 @@
-import {
-  CalendarClock,
-  Flame,
-  Hash,
-  LogOut,
-  Mail,
-  Shield,
-  Sparkles,
-  Trophy,
-  User,
-} from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, LogOut } from "lucide-react";
 import Container from "../components/layout/Container";
+import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
-import Card from "../components/ui/Card";
+import { getClubs } from "../api/clubs";
 import { useAuth } from "../hooks/useAuth";
 
-const clubTitles = {
-  "Real Madrid": "15 UCL Titles",
-  "AC Milan": "7 UCL Titles",
-  "Bayern Munich": "6 UCL Titles",
-  "Liverpool FC": "6 UCL Titles",
-  "FC Barcelona": "5 UCL Titles",
-  Ajax: "4 UCL Titles",
-  "Inter Milan": "3 UCL Titles",
-  "Manchester United": "3 UCL Titles",
-  Juventus: "2 UCL Titles",
-  Chelsea: "2 UCL Titles",
-  Porto: "2 UCL Titles",
-};
-
-const hubModules = [
-  {
-    icon: Trophy,
-    title: "Club Trophy Leaderboard",
-    status: "Synced to Profile",
-    description:
-      "Follow Europe's most decorated clubs and compare all-time European Cup wins.",
-  },
-  {
-    icon: Flame,
-    title: "Golden Boot Projections",
-    status: "Upcoming Sprint",
-    description:
-      "Track top Champions League goal scorers and live goal-per-90 matchday form.",
-  },
-  {
-    icon: Sparkles,
-    title: "UCL Matchday Trivia",
-    status: "Upcoming Sprint",
-    description:
-      "Test your Champions League knowledge and build supporter streaks each matchweek.",
-  },
-];
-
-function formatCreatedAt(value) {
-  if (!value) {
-    return {
-      dateTime: "Unavailable",
-      dateOnly: "Unavailable",
-      timeOnly: "Unavailable",
-    };
-  }
-
+function formatDateTime(value) {
+  if (!value) return "Unavailable";
   const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    return {
-      dateTime: String(value),
-      dateOnly: String(value),
-      timeOnly: "",
-    };
-  }
-
-  return {
-    dateTime: parsed.toLocaleString(undefined, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-    }),
-    dateOnly: parsed.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }),
-    timeOnly: parsed.toLocaleTimeString(undefined, {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-    }),
-  };
+  if (Number.isNaN(parsed.getTime())) return String(value);
+  return parsed.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
-  const created = formatCreatedAt(user.createdAt);
-  const clubBadge = clubTitles[user.favoriteClub] || "European Contender";
+
+  const [clubs, setClubs] = useState([]);
+  const [loadingClubs, setLoadingClubs] = useState(true);
+  const [clubError, setClubError] = useState("");
+
+  useEffect(() => {
+    getClubs()
+      .then((data) => setClubs(data.clubs))
+      .catch((err) => setClubError(err.message))
+      .finally(() => setLoadingClubs(false));
+  }, []);
 
   async function handleLogout() {
     await logout();
     navigate("/login", { replace: true });
   }
 
+  let goldenBootPick = "Raphinha";
+  let triviaBest = "0";
+  try {
+    goldenBootPick =
+      localStorage.getItem("ucl_hub_golden_boot_pick") || "Raphinha";
+    triviaBest = localStorage.getItem("ucl_hub_trivia_best") || "0";
+  } catch {
+    // Ignore storage access errors
+  }
+
+  const topClub = clubs[0];
+
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-10 sm:py-12">
       <Container>
-        <div className="flex flex-col gap-6 rounded-2xl border border-ucl-border bg-ucl-surface p-6 shadow-xl shadow-black/30 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col justify-between gap-5 rounded-lg border border-ucl-border bg-ucl-surface p-6 sm:flex-row sm:items-center">
           <div className="border-l-4 border-ucl-gold pl-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
-                UEFA Tournament Hub Dashboard
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-bold tracking-[0.16em] text-ucl-gold uppercase">
+                Broadcast Console
               </p>
-              <span className="inline-flex items-center gap-1 rounded-full border border-ucl-gold/40 bg-ucl-gold/10 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-ucl-gold">
-                <Shield className="h-3 w-3" aria-hidden="true" />
+              <span
+                className={`inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
+                  isAdmin
+                    ? "border-ucl-gold/40 bg-ucl-gold/10 text-ucl-gold"
+                    : "border-ucl-border bg-ucl-bg text-slate-300"
+                }`}
+              >
                 {user.role}
               </span>
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+            <h1 className="mt-1.5 text-2xl font-extrabold text-white sm:text-3xl">
               Welcome, {user.name}
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              Authenticated via PostgreSQL &amp; JWT session. Member since{" "}
-              <span className="font-medium text-slate-200">
-                {created.dateTime}
-              </span>
-              .
+            <p className="mt-1 text-xs text-slate-400 tabular-nums">
+              {user.email} &bull; Supporter #{user.id} &bull; Joined{" "}
+              {formatDateTime(user.createdAt)}
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button as={Link} to="/clubs">
+              <span>Open Clubs Directory</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            {isAdmin && (
+              <Button as={Link} to="/admin/users" variant="secondary">
+                Manage Users
+              </Button>
+            )}
             <Button type="button" variant="outline" onClick={handleLogout}>
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>Sign Out</span>
@@ -138,124 +97,106 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Card>
-            <div className="flex items-center gap-3 text-ucl-gold">
-              <User className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-xs font-bold tracking-wider uppercase">
-                User Name
-              </h2>
-            </div>
-            <p className="mt-3 text-lg font-bold text-white">{user.name}</p>
-            <p className="mt-1 text-xs text-slate-400">
-              Registered UEFA Hub supporter display name
+        <div className="mt-5 grid grid-cols-2 divide-y divide-ucl-border rounded-lg border border-ucl-border bg-ucl-surface text-xs tabular-nums lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="p-4">
+            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+              Favorite Club
             </p>
-          </Card>
-
-          <Card>
-            <div className="flex items-center gap-3 text-ucl-gold">
-              <Shield className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-xs font-bold tracking-wider uppercase">
-                Role
-              </h2>
-            </div>
-            <p className="mt-3 inline-flex items-center gap-2 text-lg font-bold capitalize text-white">
-              <Sparkles className="h-4 w-4 text-ucl-gold" aria-hidden="true" />
-              <span>{user.role}</span>
+            <p className="mt-1.5 text-base font-bold text-white">
+              {user.favoriteClub || "Not set"}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
-              Assigned PostgreSQL account access role
+          </div>
+          <div className="p-4">
+            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+              RBAC Clearance
             </p>
-          </Card>
-
-          <Card>
-            <div className="flex items-center gap-3 text-ucl-gold">
-              <CalendarClock className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-xs font-bold tracking-wider uppercase">
-                Account Created
-              </h2>
-            </div>
-            <p className="mt-3 text-lg font-bold text-white">
-              {created.dateOnly}
+            <p className="mt-1.5 text-base font-bold capitalize text-ucl-gold">
+              {user.role}
             </p>
-            <p className="mt-1 text-xs font-medium text-ucl-gold">
-              {created.timeOnly}
+          </div>
+          <div className="p-4">
+            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+              Golden Boot Pick
             </p>
-          </Card>
-
-          <Card>
-            <div className="flex items-center gap-3 text-ucl-gold">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-xs font-bold tracking-wider uppercase">
-                Account Email
-              </h2>
-            </div>
-            <p className="mt-3 break-all text-base font-semibold text-white">
-              {user.email}
+            <p className="mt-1.5 text-base font-bold text-white">
+              {goldenBootPick}
             </p>
-          </Card>
-
-          <Card>
-            <div className="flex items-center gap-3 text-ucl-gold">
-              <Trophy className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-xs font-bold tracking-wider uppercase">
-                Favorite UCL Club
-              </h2>
-            </div>
-            <p className="mt-3 text-base font-semibold text-white">
-              {user.favoriteClub || "Not selected yet"}
+          </div>
+          <div className="p-4">
+            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+              Best Trivia Score
             </p>
-            <p className="mt-1 text-xs text-slate-400">{clubBadge}</p>
-          </Card>
-
-          <Card>
-            <div className="flex items-center gap-3 text-ucl-gold">
-              <Hash className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-xs font-bold tracking-wider uppercase">
-                Supporter ID
-              </h2>
-            </div>
-            <p className="mt-3 text-base font-semibold text-white">
-              #{user.id}
+            <p className="mt-1.5 text-base font-bold text-white">
+              {triviaBest} / 5
             </p>
-            <p className="mt-1 text-xs text-slate-400">
-              Primary key in PostgreSQL users table
-            </p>
-          </Card>
+          </div>
         </div>
 
-        <div className="mt-10">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-white">
-              Tournament Hub Modules
-            </h2>
-            <span className="text-xs font-medium text-slate-400">
-              Sprint 3 Authenticated Workspace
-            </span>
+        <div className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <div>
+              <h2 className="text-base font-bold text-white">
+                Live PostgreSQL Clubs Snapshot
+              </h2>
+              <p className="text-xs text-slate-400">
+                Top clubs loaded from protected <code>/api/clubs</code>{" "}
+                endpoint
+                {topClub ? ` • Leader: ${topClub.name} (${topClub.uclTitles})` : ""}
+              </p>
+            </div>
+            <Link
+              to="/clubs"
+              className="text-xs font-semibold text-ucl-gold hover:text-ucl-gold-hover"
+            >
+              Manage or filter all {clubs.length} clubs &rarr;
+            </Link>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {hubModules.map(({ icon: Icon, title, status, description }) => (
-              <Card key={title} className="flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-ucl-gold/30 bg-ucl-gold/10 text-ucl-gold">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span className="rounded-full border border-ucl-border bg-ucl-input px-2.5 py-1 text-[11px] font-medium text-slate-300">
-                      {status}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-base font-bold text-white">
-                    {title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                    {description}
-                  </p>
-                </div>
-              </Card>
-            ))}
-          </div>
+          <Alert>{clubError}</Alert>
+
+          {loadingClubs ? (
+            <div className="rounded-lg border border-ucl-border bg-ucl-surface p-6 text-xs text-slate-400">
+              Loading clubs from API...
+            </div>
+          ) : (
+            <div className="overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-ucl-border bg-ucl-bg text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                  <tr>
+                    <th className="px-4 py-2.5">Code</th>
+                    <th className="px-4 py-2.5">Club</th>
+                    <th className="hidden px-4 py-2.5 sm:table-cell">Stadium</th>
+                    <th className="px-4 py-2.5">Stage</th>
+                    <th className="px-4 py-2.5 text-right">Titles</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ucl-border tabular-nums">
+                  {clubs.slice(0, 6).map((club) => (
+                    <tr
+                      key={club.id}
+                      className="transition-colors hover:bg-white/[0.02]"
+                    >
+                      <td className="px-4 py-2.5 font-bold text-ucl-gold">
+                        {club.shortCode}
+                      </td>
+                      <td className="px-4 py-2.5 font-semibold text-white">
+                        {club.name}
+                      </td>
+                      <td className="hidden px-4 py-2.5 text-slate-400 sm:table-cell">
+                        {club.stadium}
+                      </td>
+                      <td className="px-4 py-2.5 text-slate-300">
+                        {club.status}
+                      </td>
+                      <td className="px-4 py-2.5 text-right font-extrabold text-ucl-gold">
+                        {club.uclTitles}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </Container>
     </section>

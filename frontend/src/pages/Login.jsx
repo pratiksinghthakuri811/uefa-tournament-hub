@@ -14,19 +14,8 @@ import loginHero from "../assets/login-hero.jpg";
 const promoStats = [
   { value: "140", label: "Top Goals" },
   { value: "15", label: "Club Record" },
-  { value: "5 Qs", label: "UCL Quiz" },
+  { value: "05", label: "Trivia Qs" },
 ];
-
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M21.35 11.1H12v2.92h5.35c-.23 1.44-1.67 4.22-5.35 4.22-3.22 0-5.85-2.66-5.85-5.94s2.63-5.94 5.85-5.94c1.83 0 3.06.78 3.76 1.45l2.56-2.48C16.68 3.82 14.55 2.9 12 2.9 6.98 2.9 2.9 6.98 2.9 12s4.08 9.1 9.1 9.1c5.25 0 8.73-3.69 8.73-8.89 0-.6-.06-1.05-.14-1.11Z"
-      />
-    </svg>
-  );
-}
 
 export default function Login() {
   const { login } = useAuth();
@@ -49,6 +38,9 @@ export default function Login() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   }
 
   async function handleSubmit(e) {
@@ -73,36 +65,36 @@ export default function Login() {
   }
 
   return (
-    <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-14">
+    <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
-        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="relative overflow-hidden rounded-2xl border border-ucl-border bg-ucl-surface shadow-2xl shadow-black/50 lg:col-span-6">
-            <div className="relative min-h-[380px] sm:min-h-[470px]">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface lg:col-span-6">
+            <div className="relative min-h-[380px] sm:min-h-[460px]">
               <img
                 src={loginHero}
                 alt="Cristiano Ronaldo holding the UEFA Champions League trophy"
                 className="absolute inset-0 h-full w-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg via-ucl-bg/65 to-ucl-bg/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg via-ucl-bg/70 to-ucl-bg/15" />
 
-              <div className="relative flex h-full min-h-[380px] flex-col justify-end p-6 sm:min-h-[470px] sm:p-8">
+              <div className="relative flex h-full min-h-[380px] flex-col justify-end p-6 sm:min-h-[460px] sm:p-7">
                 <div className="border-l-4 border-ucl-gold pl-4">
-                  <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                  <p className="text-[11px] font-bold tracking-widest text-ucl-gold uppercase">
+                    Authenticated Session
+                  </p>
+                  <h2 className="mt-1 text-2xl font-extrabold leading-tight text-white">
                     European Glory, Tracked.
                   </h2>
-                  <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-300 sm:text-sm">
-                    Follow all-time top scorers, club trophy counts, Golden Boot
-                    projections, and matchday trivia.
+                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-300">
+                    Sign in to access the PostgreSQL Clubs Directory, role-based
+                    controls, and your supporter console.
                   </p>
                 </div>
 
-                <div className="mt-6 grid grid-cols-3 gap-3">
+                <div className="mt-5 grid grid-cols-3 divide-x divide-ucl-border border border-ucl-border bg-ucl-bg/90 tabular-nums">
                   {promoStats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="rounded-xl border border-white/10 bg-black/55 px-3 py-2.5 backdrop-blur-md"
-                    >
-                      <p className="text-base font-extrabold text-ucl-gold sm:text-lg">
+                    <div key={stat.label} className="px-3 py-2.5">
+                      <p className="text-base font-extrabold text-ucl-gold">
                         {stat.value}
                       </p>
                       <p className="text-[11px] text-slate-300">{stat.label}</p>
@@ -115,9 +107,9 @@ export default function Login() {
 
           <div className="lg:col-span-6">
             <AuthCard
-              eyebrow="UEFA Champions Trivia & Stats"
+              eyebrow="UEFA Broadcast Room"
               title="Sign In to UCL Hub"
-              subtitle="Access your saved Golden Boot picks and quiz scores."
+              subtitle="Use your fan credentials or seeded admin account."
               footer={
                 <>
                   Don&apos;t have an account?{" "}
@@ -170,7 +162,7 @@ export default function Login() {
                       type="button"
                       onClick={() =>
                         setInfoMessage(
-                          "Password recovery is coming in a future sprint. Please contact the hub administrator if you need a reset.",
+                          "Password recovery is handled by your hub administrator. Contact admin@uclhub.com for local resets.",
                         )
                       }
                       className="text-xs font-medium text-ucl-gold hover:text-ucl-gold-hover cursor-pointer"
@@ -197,28 +189,6 @@ export default function Login() {
                   disabled={submitting}
                 >
                   {submitting ? "Signing in..." : "Sign In to UCL Hub"}
-                </Button>
-
-                <div className="relative my-1 flex items-center justify-center">
-                  <div className="h-px w-full bg-ucl-border" />
-                  <span className="bg-ucl-surface px-3 text-[11px] font-medium text-slate-500 uppercase">
-                    OR
-                  </span>
-                  <div className="h-px w-full bg-ucl-border" />
-                </div>
-
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className="w-full"
-                  onClick={() =>
-                    setInfoMessage(
-                      "Google OAuth is not configured for this local academic build. Please sign in with your email and password.",
-                    )
-                  }
-                >
-                  <GoogleMark />
-                  <span>Continue with Google</span>
                 </Button>
               </form>
             </AuthCard>

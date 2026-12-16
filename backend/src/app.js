@@ -6,6 +6,8 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import logger from "./middleware/logger.js";
 import { notFound } from "./middleware/notFound.js";
 import authRoutes from "./routes/authRoutes.js";
+import clubRoutes from "./routes/clubRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 
 const app = express();
 
@@ -33,6 +35,8 @@ app.get("/api/about", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/clubs", clubRoutes);
+app.use("/api/users", userRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
