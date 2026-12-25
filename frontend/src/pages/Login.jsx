@@ -67,7 +67,7 @@ export default function Login() {
   return (
     <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
-        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface lg:col-span-6">
             <div className="relative min-h-[380px] sm:min-h-[460px]">
               <img

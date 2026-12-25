@@ -6,14 +6,20 @@ export function errorHandler(err, req, res, next) {
         return next(err);
     }
 
-    const invalidJson = err.type === "entity.parse.failed";
-    const duplicateKey = err.code === "23505";
-    const status = invalidJson
-        ? 400
-        : duplicateKey
-            ? 409
-            : (err.statusCode || err.status || 500);
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).json({ message: "Invalid JSON in request body" });
+    }
+    if (err.code === "LIMIT_FILE_SIZE") {
+        return res.status(413).json({ message: "Uploaded file is too large" });
+    }
+    if (err.code === "LIMIT_UNEXPECTED_FILE") {
+        return res.status(400).json({ message: "Unexpected file field" });
+    }
+    if (err.code === "23505") {
+        return res.status(409).json({ message: "Record already exists" });
+    }
 
+    const status = err.statusCode || err.status || 500;
     if (status >= 500) {
         console.error(err);
     }
@@ -21,10 +27,6 @@ export function errorHandler(err, req, res, next) {
     return res.status(status).json({
         message: status >= 500
             ? "Internal server error"
-            : invalidJson
-                ? "Invalid JSON in request body"
-                : duplicateKey
-                    ? "Record already exists"
-                    : err.message
+            : err.message
     });
 }

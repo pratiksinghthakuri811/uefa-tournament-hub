@@ -10,7 +10,9 @@ import ClubTable from "../components/clubs/ClubTable";
 import {
   createClub,
   deleteClub,
+  followClub,
   getClubs,
+  unfollowClub,
   updateClub,
 } from "../api/clubs";
 import { useAuth } from "../hooks/useAuth";
@@ -27,6 +29,7 @@ export default function Clubs() {
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [tab, setTab] = useState("all");
   const [editing, setEditing] = useState(null);
   const [selectedClub, setSelectedClub] = useState(null);
 
@@ -40,7 +43,9 @@ export default function Clubs() {
         if (ignore) return;
         setClubs(data.clubs);
         setSelectedClub((prev) =>
-          prev ? data.clubs.find((c) => c.id === prev.id) ?? null : data.clubs[0] ?? null
+          prev
+            ? data.clubs.find((c) => c.id === prev.id) ?? null
+            : data.clubs[0] ?? null
         );
         setError("");
       })
@@ -62,6 +67,19 @@ export default function Clubs() {
     setEditing(club);
   }
 
+  function replaceClub(updated) {
+    setClubs((prev) =>
+      prev
+        .map((c) => (c.id === updated.id ? { ...c, ...updated } : c))
+        .sort(
+          (a, b) => b.uclTitles - a.uclTitles || a.name.localeCompare(b.name)
+        )
+    );
+    setSelectedClub((prev) =>
+      prev?.id === updated.id ? { ...prev, ...updated } : prev
+    );
+  }
+
   async function handleCreate(payload) {
     const data = await createClub(payload);
     setClubs((prev) =>
@@ -76,14 +94,7 @@ export default function Clubs() {
 
   async function handleUpdate(payload) {
     const data = await updateClub(editing.id, payload);
-    setClubs((prev) =>
-      prev
-        .map((c) => (c.id === data.club.id ? data.club : c))
-        .sort(
-          (a, b) => b.uclTitles - a.uclTitles || a.name.localeCompare(b.name)
-        )
-    );
-    setSelectedClub(data.club);
+    replaceClub(data.club);
     setEditing(null);
     setNotice(`${data.club.name} updated.`);
   }
@@ -103,8 +114,28 @@ export default function Clubs() {
     }
   }
 
-  const totalTitles = clubs.reduce((sum, club) => sum + club.uclTitles, 0);
-  const knockoutClubs = clubs.filter(
+  async function handleToggleFollow(club) {
+    setNotice("");
+    setError("");
+    try {
+      const data = club.isFollowing
+        ? await unfollowClub(club.id)
+        : await followClub(club.id);
+      replaceClub(data.club);
+      setNotice(data.message);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  const followedCount = clubs.filter((c) => c.isFollowing).length;
+  const visibleClubs =
+    !isAdmin && tab === "following"
+      ? clubs.filter((c) => c.isFollowing)
+      : clubs;
+
+  const totalTitles = visibleClubs.reduce((sum, club) => sum + club.uclTitles, 0);
+  const knockoutClubs = visibleClubs.filter(
     (club) => !["League Phase", "Eliminated"].includes(club.status)
   ).length;
   const isEditingExisting = Boolean(editing && editing.id);
@@ -126,16 +157,15 @@ export default function Clubs() {
                 }`}
               >
                 {isAdmin
-                  ? "Admin: Full CRUD Enabled"
-                  : "Fan: Read-Only Access"}
+                  ? "Admin: Full CRUD + Dossier PDF"
+                  : "Fan: Follow & Read Dossiers"}
               </span>
             </div>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               UEFA Clubs Directory
             </h1>
             <p className="mt-1 text-xs text-slate-400 sm:text-sm">
-              Click any club row to inspect stadium, manager, and European Cup
-              history.
+              Select a club row to follow it, inspect its dossier PDF, or manage records.
             </p>
           </div>
 
@@ -153,7 +183,7 @@ export default function Clubs() {
               Clubs Shown
             </p>
             <p className="mt-1 text-lg font-extrabold text-white">
-              {clubs.length}
+              {visibleClubs.length}
             </p>
           </div>
           <div className="px-4 py-3">
@@ -182,11 +212,36 @@ export default function Clubs() {
             <ClubForm
               key={editing.id ?? "new"}
               initial={isEditingExisting ? editing : null}
-              title={isEditingExisting ? `Edit ${editing.name}` : "Register New Club"}
+              title={
+                isEditingExisting ? `Edit ${editing.name}` : "Register New Club"
+              }
               submitLabel={isEditingExisting ? "Save Changes" : "Create Club"}
               onSubmit={isEditingExisting ? handleUpdate : handleCreate}
               onCancel={() => setEditing(null)}
             />
+          )}
+
+          {!isAdmin && (
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                variant={tab === "all" ? "primary" : "outline"}
+                aria-pressed={tab === "all"}
+                onClick={() => setTab("all")}
+                className="min-h-9 px-3.5 text-xs"
+              >
+                All Clubs ({clubs.length})
+              </Button>
+              <Button
+                type="button"
+                variant={tab === "following" ? "primary" : "outline"}
+                aria-pressed={tab === "following"}
+                onClick={() => setTab("following")}
+                className="min-h-9 px-3.5 text-xs"
+              >
+                Following ({followedCount})
+              </Button>
+            </div>
           )}
 
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
@@ -229,18 +284,20 @@ export default function Clubs() {
         </div>
 
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
-          <div className={selectedClub ? "lg:col-span-8" : "lg:col-span-12"}>
+          <div className={selectedClub ? "lg:col-span-8 xl:col-span-9" : "lg:col-span-12"}>
             {loading ? (
               <div className="rounded-lg border border-ucl-border bg-ucl-surface p-8 text-center text-xs text-slate-400">
                 Loading UEFA clubs directory...
               </div>
-            ) : clubs.length === 0 ? (
+            ) : visibleClubs.length === 0 ? (
               <div className="rounded-lg border border-ucl-border bg-ucl-surface p-8 text-center text-xs text-slate-400">
-                No clubs match your current filter.
+                {tab === "following"
+                  ? "You are not following any clubs yet. Select a club row to follow it."
+                  : "No clubs match your current filter."}
               </div>
             ) : (
               <ClubTable
-                clubs={clubs}
+                clubs={visibleClubs}
                 selectedId={selectedClub?.id}
                 favoriteClub={user?.favoriteClub}
                 canManage={isAdmin}
@@ -252,9 +309,12 @@ export default function Clubs() {
           </div>
 
           {selectedClub && (
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 xl:col-span-3">
               <ClubDetailPanel
                 club={selectedClub}
+                isAdmin={isAdmin}
+                onToggleFollow={handleToggleFollow}
+                onClubUpdated={replaceClub}
                 onClose={() => setSelectedClub(null)}
               />
             </div>

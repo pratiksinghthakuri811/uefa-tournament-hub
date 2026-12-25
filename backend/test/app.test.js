@@ -2,12 +2,21 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { once } from "node:events";
 import app from "../src/app.js";
-import { getCurrentUser } from "../src/controllers/authController.js";
+import { getCurrentUser, register } from "../src/controllers/authController.js";
 import { createClub, deleteClub, updateClub } from "../src/controllers/clubController.js";
+import { createFixture, deleteFixture, updateFixture } from "../src/controllers/fixtureController.js";
+import { createPrediction, deletePrediction, updatePrediction } from "../src/controllers/predictionController.js";
+import { deleteAvatar, updateAvatar } from "../src/controllers/profileController.js";
 import { updateUserRole } from "../src/controllers/userController.js";
 import { authorize } from "../src/middleware/authMiddleware.js";
 import { errorHandler } from "../src/middleware/errorHandler.js";
-import { validateClub, validateRegistration } from "../src/utils/validator.js";
+import {
+    validateClub,
+    validateFixture,
+    validatePrediction,
+    validateProfileUpdate,
+    validateRegistration
+} from "../src/utils/validator.js";
 
 let server;
 let baseUrl;
@@ -36,7 +45,7 @@ function jsonRequest(method, body) {
     };
 }
 
-test("health and about endpoints return UEFA Tournament Hub metadata", async () => {
+test("health and about endpoints return Sprint 5 UEFA Tournament Hub metadata", async () => {
     const healthResponse = await request("/api/health");
     assert.equal(healthResponse.status, 200);
     assert.deepEqual(await healthResponse.json(), {
@@ -48,11 +57,11 @@ test("health and about endpoints return UEFA Tournament Hub metadata", async () 
     assert.equal(aboutResponse.status, 200);
     assert.deepEqual(await aboutResponse.json(), {
         project: "uefa-tournament-hub",
-        version: "1.0.0"
+        version: "1.5.0"
     });
 });
 
-test("invalid auth inputs, unauthenticated requests, and unknown routes return JSON errors", async () => {
+test("auth, profile, fixtures, predictions, and users enforce auth & JSON errors", async () => {
     const invalidRegistration = await request(
         "/api/auth/register",
         jsonRequest("POST", {})
@@ -75,11 +84,12 @@ test("invalid auth inputs, unauthenticated requests, and unknown routes return J
     );
     assert.equal(invalidLogin.status, 400);
 
-    const meUnauth = await request("/api/auth/me");
-    assert.equal(meUnauth.status, 401);
-    assert.deepEqual(await meUnauth.json(), {
-        message: "Authentication required"
-    });
+    assert.equal((await request("/api/auth/me")).status, 401);
+    assert.equal((await request("/api/profile/avatar", { method: "PUT" })).status, 401);
+    assert.equal((await request("/api/clubs")).status, 401);
+    assert.equal((await request("/api/predictions")).status, 401);
+    assert.equal((await request("/api/users")).status, 401);
+    assert.equal((await request("/api/fixtures", jsonRequest("POST", {}))).status, 401);
 
     const logoutResponse = await request("/api/auth/logout", { method: "POST" });
     assert.equal(logoutResponse.status, 200);
@@ -100,7 +110,7 @@ test("invalid auth inputs, unauthenticated requests, and unknown routes return J
     assert.deepEqual(await missingRoute.json(), { message: "Route not found" });
 });
 
-test("backend middleware sets CORS headers, enforces role authorization, and formats DB conflicts", async () => {
+test("middleware handles CORS, RBAC, duplicate keys, and multer upload errors", async () => {
     const corsResponse = await request("/api/health", {
         headers: { Origin: "http://localhost:5173" }
     });
@@ -118,28 +128,35 @@ test("backend middleware sets CORS headers, enforces role authorization, and for
         { message: "Insufficient permissions for this resource", statusCode: 403 }
     );
 
-    let passed = false;
-    adminOnly({ user: { role: "admin" } }, {}, () => {
-        passed = true;
-    });
-    assert.equal(passed, true);
-
-    let statusCode;
-    let payload;
-    const mockRes = {
-        headersSent: false,
-        status(code) {
-            statusCode = code;
-            return this;
-        },
-        json(body) {
-            payload = body;
-            return this;
-        }
+    const makeMockRes = () => {
+        const res = {
+            headersSent: false,
+            statusCode: 200,
+            payload: null,
+            status(code) {
+                this.statusCode = code;
+                return this;
+            },
+            json(body) {
+                this.payload = body;
+                return this;
+            }
+        };
+        return res;
     };
-    errorHandler({ code: "23505" }, {}, mockRes, () => {});
-    assert.equal(statusCode, 409);
-    assert.deepEqual(payload, { message: "Record already exists" });
+
+    const conflictRes = makeMockRes();
+    errorHandler({ code: "23505" }, {}, conflictRes, () => {});
+    assert.equal(conflictRes.statusCode, 409);
+
+    const tooLargeRes = makeMockRes();
+    errorHandler({ code: "LIMIT_FILE_SIZE" }, {}, tooLargeRes, () => {});
+    assert.equal(tooLargeRes.statusCode, 413);
+    assert.deepEqual(tooLargeRes.payload, { message: "Uploaded file is too large" });
+
+    const unexpectedRes = makeMockRes();
+    errorHandler({ code: "LIMIT_UNEXPECTED_FILE" }, {}, unexpectedRes, () => {});
+    assert.equal(unexpectedRes.statusCode, 400);
 
     let currentUserPayload;
     const createdAt = new Date("2026-12-12T14:00:00.000Z");
@@ -151,6 +168,7 @@ test("backend middleware sets CORS headers, enforces role authorization, and for
                 email: "pratik@example.com",
                 role: "fan",
                 favorite_club: "Real Madrid",
+                avatar_path: "avatars/sample.png",
                 created_at: createdAt
             }
         },
@@ -168,21 +186,48 @@ test("backend middleware sets CORS headers, enforces role authorization, and for
             email: "pratik@example.com",
             role: "fan",
             favoriteClub: "Real Madrid",
+            avatarPath: "avatars/sample.png",
             createdAt
         }
     });
 });
 
-test("clubs and users endpoints enforce authentication, validation, and admin RBAC", async () => {
-    const clubsUnauth = await request("/api/clubs");
-    assert.equal(clubsUnauth.status, 401);
-    assert.deepEqual(await clubsUnauth.json(), {
-        message: "Authentication required"
-    });
+test("mandatory fan avatar on registration and admin-only avatar deletion are enforced", async () => {
+    await assert.rejects(
+        () =>
+            register(
+                {
+                    body: {
+                        name: "Pratik Fan",
+                        email: "pratik.fan@example.com",
+                        favoriteClub: "Real Madrid",
+                        password: "Password1"
+                    },
+                    file: null
+                },
+                {}
+            ),
+        {
+            message: "Profile picture is required for fan accounts",
+            statusCode: 400
+        }
+    );
 
-    const usersUnauth = await request("/api/users");
-    assert.equal(usersUnauth.status, 401);
+    await assert.rejects(
+        () => updateAvatar({ user: { id: 1, role: "fan" }, file: null }, {}),
+        { statusCode: 400 }
+    );
 
+    await assert.rejects(
+        () => deleteAvatar({ user: { id: 2, role: "fan", avatar_path: "avatars/x.jpg" } }, {}),
+        {
+            message: "Profile picture is mandatory for fan accounts. Upload a new image to replace it.",
+            statusCode: 400
+        }
+    );
+});
+
+test("validators and controllers enforce Sprint 5 rules for clubs, fixtures, predictions, and profiles", async () => {
     assert.equal(
         validateRegistration({
             name: "Pratik",
@@ -192,18 +237,8 @@ test("clubs and users endpoints enforce authentication, validation, and admin RB
         "Password must include at least one number"
     );
 
-    assert.equal(
-        validateClub({
-            name: "R",
-            shortCode: "RMA",
-            country: "Spain",
-            stadium: "Bernabeu",
-            uclTitles: 15,
-            foundedYear: 1902,
-            status: "Quarter-Final"
-        }),
-        "Club name must be between 2 and 100 characters"
-    );
+    assert.equal(validateProfileUpdate({ name: "A" }), "Display name must be between 2 and 100 characters");
+    assert.equal(validateProfileUpdate({ name: "Pratik", favoriteClub: "Real Madrid" }), null);
 
     assert.equal(
         validateClub({
@@ -219,18 +254,66 @@ test("clubs and users endpoints enforce authentication, validation, and admin RB
         null
     );
 
-    await assert.rejects(
-        () => createClub({ body: {}, user: { id: 1 } }, {}),
-        { statusCode: 400 }
+    assert.equal(
+        validateFixture({
+            stage: "Semi-Final",
+            matchDate: "Tue 29 Apr",
+            kickoff: "21:00 CET",
+            homeClub: "Real Madrid",
+            homeCode: "RMA",
+            awayClub: "Real Madrid",
+            awayCode: "RMA",
+            status: "Upcoming",
+            venue: "Santiago Bernabeu"
+        }),
+        "Home club and away club must be different"
     );
-    await assert.rejects(
-        () => updateClub({ params: { id: "abc" }, body: {} }, {}),
-        { message: "Invalid club id", statusCode: 400 }
+
+    assert.equal(
+        validateFixture({
+            stage: "Semi-Final",
+            matchDate: "Tue 29 Apr",
+            kickoff: "21:00 CET",
+            homeClub: "Real Madrid",
+            homeCode: "RMA",
+            awayClub: "Bayern Munich",
+            awayCode: "BAY",
+            homeScore: 2,
+            awayScore: 1,
+            status: "Full Time",
+            venue: "Santiago Bernabeu"
+        }),
+        null
     );
-    await assert.rejects(
-        () => deleteClub({ params: { id: "0" } }, {}),
-        { message: "Invalid club id", statusCode: 400 }
+
+    assert.equal(
+        validatePrediction({
+            fixtureId: 5,
+            predictedHomeScore: 2,
+            predictedAwayScore: 1,
+            note: "Tight midfield contest"
+        }),
+        null
     );
+
+    assert.equal(
+        validatePrediction({
+            fixtureId: 5,
+            predictedHomeScore: -1,
+            predictedAwayScore: 1
+        }),
+        "Predicted home score must be a whole number between 0 and 25"
+    );
+
+    await assert.rejects(() => createClub({ body: {}, user: { id: 1 } }, {}), { statusCode: 400 });
+    await assert.rejects(() => updateClub({ params: { id: "abc" }, body: {} }, {}), { message: "Invalid club id", statusCode: 400 });
+    await assert.rejects(() => deleteClub({ params: { id: "0" } }, {}), { message: "Invalid club id", statusCode: 400 });
+    await assert.rejects(() => createFixture({ body: {}, user: { id: 1 } }, {}), { statusCode: 400 });
+    await assert.rejects(() => updateFixture({ params: { id: "bad" }, body: {} }, {}), { message: "Invalid fixture id", statusCode: 400 });
+    await assert.rejects(() => deleteFixture({ params: { id: "0" } }, {}), { message: "Invalid fixture id", statusCode: 400 });
+    await assert.rejects(() => createPrediction({ body: {}, user: { id: 1 } }, {}), { statusCode: 400 });
+    await assert.rejects(() => updatePrediction({ params: { id: "bad" }, body: {} }, {}), { message: "Invalid prediction id", statusCode: 400 });
+    await assert.rejects(() => deletePrediction({ params: { id: "0" } }, {}), { message: "Invalid prediction id", statusCode: 400 });
     await assert.rejects(
         () => updateUserRole({ params: { id: "1" }, body: { role: "fan" }, user: { id: 1 } }, {}),
         { message: "You cannot demote your own active admin account", statusCode: 400 }

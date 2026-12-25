@@ -1,6 +1,7 @@
 import { findAllUsers, updateRole } from "../models/userModel.js";
 import { AppError } from "../utils/AppError.js";
 import { validateRoleUpdate } from "../utils/validator.js";
+import { publicUser } from "./authController.js";
 
 function parseId(value) {
     const id = Number(value);
@@ -8,17 +9,6 @@ function parseId(value) {
         throw new AppError("Invalid user id", 400);
     }
     return id;
-}
-
-function publicUser(user) {
-    return {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        favoriteClub: user.favorite_club ?? null,
-        createdAt: user.created_at ?? null
-    };
 }
 
 /**

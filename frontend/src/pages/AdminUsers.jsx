@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import Container from "../components/layout/Container";
 import Alert from "../components/ui/Alert";
+import Avatar from "../components/ui/Avatar";
 import Input from "../components/ui/Input";
 import { getUsers, updateUserRole } from "../api/users";
 import { useAuth } from "../hooks/useAuth";
@@ -67,9 +68,9 @@ export default function AdminUsers() {
               User &amp; Role Management
             </h1>
             <p className="mt-1 text-xs text-slate-400 sm:text-sm">
-              Inspect registered accounts and promote or demote RBAC clearance
-              between <span className="text-slate-200">fan</span> and{" "}
-              <span className="text-ucl-gold">admin</span>.
+              Inspect registered accounts, verify avatar uploads, and promote or
+              demote clearance between <span className="text-slate-200">fan</span>{" "}
+              and <span className="text-ucl-gold">admin</span>.
             </p>
           </div>
         </div>
@@ -137,6 +138,7 @@ export default function AdminUsers() {
                     <th className="hidden px-4 py-3 sm:table-cell">
                       Favorite Club
                     </th>
+                    <th className="hidden px-4 py-3 md:table-cell">Avatar</th>
                     <th className="px-4 py-3">Role</th>
                     <th className="px-4 py-3 text-right">Update Clearance</th>
                   </tr>
@@ -155,20 +157,42 @@ export default function AdminUsers() {
                           #{account.id}
                         </td>
                         <td className="px-4 py-3">
-                          <p className="text-sm font-semibold text-white">
-                            {account.name}{" "}
-                            {isSelf && (
-                              <span className="ml-1 text-[10px] font-bold text-ucl-gold uppercase">
-                                (You)
-                              </span>
-                            )}
-                          </p>
-                          <p className="text-[11px] text-slate-400">
-                            {account.email}
-                          </p>
+                          <div className="flex items-center gap-3">
+                            <Avatar user={account} size="sm" />
+                            <div>
+                              <p className="text-sm font-semibold text-white">
+                                {account.name}{" "}
+                                {isSelf && (
+                                  <span className="ml-1 text-[10px] font-bold text-ucl-gold uppercase">
+                                    (You)
+                                  </span>
+                                )}
+                              </p>
+                              <p className="text-[11px] text-slate-400">
+                                {account.email}
+                              </p>
+                            </div>
+                          </div>
                         </td>
                         <td className="hidden px-4 py-3 text-slate-300 sm:table-cell">
                           {account.favoriteClub || "—"}
+                        </td>
+                        <td className="hidden px-4 py-3 md:table-cell">
+                          <span
+                            className={`text-[10px] font-bold uppercase ${
+                              account.avatarPath
+                                ? "text-emerald-400"
+                                : account.role === "admin"
+                                  ? "text-slate-400"
+                                  : "text-red-400"
+                            }`}
+                          >
+                            {account.avatarPath
+                              ? "Uploaded"
+                              : account.role === "admin"
+                                ? "Optional"
+                                : "Missing"}
+                          </span>
                         </td>
                         <td className="px-4 py-3">
                           <span

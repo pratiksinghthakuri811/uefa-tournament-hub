@@ -63,7 +63,7 @@ export default function Trivia() {
 
   return (
     <section className="py-10 sm:py-12">
-      <Container className="max-w-3xl">
+      <Container className="max-w-5xl">
         <div className="flex flex-col justify-between gap-3 border-b border-ucl-border pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">

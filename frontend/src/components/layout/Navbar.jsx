@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Container from "./Container";
+import Avatar from "../ui/Avatar";
 import BrandLogo from "../ui/BrandLogo";
 import Button from "../ui/Button";
 import { useAuth } from "../../hooks/useAuth";
@@ -27,7 +28,9 @@ export default function Navbar() {
     ...(user
       ? [
           { label: "Clubs", to: "/clubs" },
+          { label: "Predictions", to: "/predictions" },
           { label: "Dashboard", to: "/dashboard" },
+          { label: "Profile", to: "/profile" },
         ]
       : []),
     ...(isAdmin ? [{ label: "Users", to: "/admin/users" }] : []),
@@ -62,14 +65,14 @@ export default function Navbar() {
           <>
             <nav
               aria-label="Main navigation"
-              className="hidden items-center gap-1 md:flex"
+              className="hidden items-center gap-1 lg:flex"
             >
               {navItems.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   className={({ isActive }) =>
-                    `rounded-md px-3 py-1.5 text-xs font-semibold tracking-wide uppercase transition-colors ${
+                    `rounded-md px-2.5 py-1.5 text-xs font-semibold tracking-wide uppercase transition-colors ${
                       isActive
                         ? "bg-ucl-surface-elevated text-ucl-gold"
                         : "text-slate-300 hover:bg-white/5 hover:text-white"
@@ -81,18 +84,22 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="hidden items-center gap-2.5 md:flex">
+            <div className="hidden items-center gap-2.5 lg:flex">
               {user ? (
                 <>
-                  <span
-                    className={`inline-flex items-center rounded border px-2 py-1 text-[11px] font-bold tracking-wider uppercase ${
-                      isAdmin
-                        ? "border-ucl-gold/40 bg-ucl-gold/10 text-ucl-gold"
-                        : "border-ucl-border bg-ucl-surface text-slate-300"
-                    }`}
+                  <Link
+                    to="/profile"
+                    className="flex items-center gap-2 rounded-md border border-ucl-border bg-ucl-surface px-2 py-1 transition-colors hover:border-ucl-gold/50"
                   >
-                    {user.role}
-                  </span>
+                    <Avatar user={user} size="xs" />
+                    <span
+                      className={`text-[10px] font-bold tracking-wider uppercase ${
+                        isAdmin ? "text-ucl-gold" : "text-slate-300"
+                      }`}
+                    >
+                      {user.role}
+                    </span>
+                  </Link>
                   <Button
                     type="button"
                     variant="outline"
@@ -125,7 +132,7 @@ export default function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ucl-border text-slate-200 transition-colors hover:bg-white/5 md:hidden cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ucl-border text-slate-200 transition-colors hover:bg-white/5 lg:hidden cursor-pointer"
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -137,8 +144,25 @@ export default function Navbar() {
       </Container>
 
       {!isAuthPage && open && (
-        <div className="border-t border-ucl-border bg-ucl-surface md:hidden">
+        <div className="border-t border-ucl-border bg-ucl-surface lg:hidden">
           <Container className="flex flex-col gap-1 py-3">
+            {user && (
+              <Link
+                to="/profile"
+                onClick={() => setOpen(false)}
+                className="mb-2 flex items-center gap-2.5 rounded-md border border-ucl-border bg-ucl-bg px-3 py-2"
+              >
+                <Avatar user={user} size="sm" />
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-bold text-white">
+                    {user.name}
+                  </p>
+                  <p className="text-[10px] font-bold tracking-wider text-ucl-gold uppercase">
+                    {user.role}
+                  </p>
+                </div>
+              </Link>
+            )}
             {navItems.map((link) => (
               <NavLink
                 key={link.to}

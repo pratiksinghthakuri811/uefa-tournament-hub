@@ -8,6 +8,8 @@ import Forbidden from "./pages/Forbidden";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Predictions from "./pages/Predictions";
+import Profile from "./pages/Profile";
 import Register from "./pages/Register";
 import Scorers from "./pages/Scorers";
 import Terms from "./pages/Terms";
@@ -35,6 +37,8 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/clubs" element={<Clubs />} />
+          <Route path="/predictions" element={<Predictions />} />
+          <Route path="/profile" element={<Profile />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />
           </Route>

@@ -3,32 +3,32 @@ import FeatureCard from "./FeatureCard";
 
 const modules = [
   {
-    title: "Clubs Directory & RBAC",
-    tag: "PostgreSQL CRUD",
+    title: "Clubs Directory & Dossiers",
+    tag: "Admin CRUD + PDF",
     to: "/clubs",
     description:
-      "Search and filter registered UEFA clubs. Fans browse the ledger while admins create, edit, and remove club records.",
+      "Search, follow clubs, and unlock scouting dossier PDFs. Admins manage club entries, PDF uploads, and follower lists.",
   },
   {
-    title: "Fixtures & Matchday Desk",
-    tag: "Schedule",
+    title: "Fixtures & Match Briefs",
+    tag: "PostgreSQL Schedule",
     to: "/fixtures",
     description:
-      "Switch between League Phase results and knockout ties with kickoff times, venues, and favorite-club highlights.",
+      "Live database fixtures with stage filters, favorite-club highlights, admin CRUD controls, and downloadable match brief PDFs.",
   },
   {
-    title: "Golden Boot & All-Time Leaders",
-    tag: "Analytics",
-    to: "/scorers",
+    title: "Matchday Score Predictions",
+    tag: "User & Admin CRUD",
+    to: "/predictions",
     description:
-      "Compare 2025/26 scoring efficiency per 90 minutes against all-time European Cup legends and lock in your pick.",
+      "Supporters log, edit, and delete score calls per tie while admins review and moderate predictions across the hub.",
   },
   {
-    title: "Matchday Trivia Console",
-    tag: "Interactive",
-    to: "/trivia",
+    title: "Scorers, Trivia & Profile",
+    tag: "Identity + Uploads",
+    to: "/profile",
     description:
-      "Answer five curated Champions League questions with instant historical notes and save your supporter rating.",
+      "Mandatory supporter profile pictures with JPG/PNG/WebP validation, optional admin avatars, Golden Boot picks, and trivia.",
   },
 ];
 

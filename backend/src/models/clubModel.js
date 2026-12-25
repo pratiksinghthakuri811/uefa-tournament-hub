@@ -144,6 +144,9 @@ function mapClubRow(row) {
         uclTitles: row.ucl_titles,
         foundedYear: row.founded_year,
         status: row.status,
+        hasDossier: Boolean(row.has_dossier ?? row.dossier_path),
+        followerCount: Number(row.follower_count ?? 0),
+        isFollowing: Boolean(row.is_following ?? false),
         createdBy: row.created_by ?? null,
         createdAt: row.created_at,
         updatedAt: row.updated_at
@@ -151,7 +154,7 @@ function mapClubRow(row) {
 }
 
 /**
- * Creates the clubs table and unique case-insensitive name index if missing.
+ * Creates the clubs table, dossier column, unique name index, and club_follows join table.
  */
 export async function createClubsTable() {
     await pool.query(`
@@ -168,14 +171,28 @@ export async function createClubsTable() {
                 CHECK (founded_year >= 1850 AND founded_year <= 2026),
             status VARCHAR(30) NOT NULL DEFAULT 'League Phase'
                 CHECK (status IN ('League Phase', 'Round of 16', 'Quarter-Final', 'Semi-Final', 'Champion', 'Eliminated')),
+            dossier_path TEXT,
             created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
             created_at TIMESTAMP NOT NULL DEFAULT NOW(),
             updated_at TIMESTAMP NOT NULL DEFAULT NOW()
         )
     `);
     await pool.query(`
+        ALTER TABLE clubs
+        ADD COLUMN IF NOT EXISTS dossier_path TEXT
+    `);
+    await pool.query(`
         CREATE UNIQUE INDEX IF NOT EXISTS clubs_name_unique_idx
         ON clubs (LOWER(name))
+    `);
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS club_follows (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            club_id INTEGER NOT NULL REFERENCES clubs(id) ON DELETE CASCADE,
+            created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+            UNIQUE (user_id, club_id)
+        )
     `);
 }
 
@@ -210,38 +227,69 @@ export async function seedClubs() {
 }
 
 /**
- * Retrieves clubs filtered by optional search query and tournament status.
+ * Retrieves clubs filtered by optional search query and tournament status,
+ * enriched with follower counts and the current user's follow state.
  */
-export async function findAll({ search, status } = {}) {
+export async function findAll({ search, status, userId = null } = {}) {
     const conditions = [];
-    const values = [];
+    const values = [userId];
 
     if (typeof status === "string" && status.trim() && status.trim() !== "All") {
         values.push(status.trim());
-        conditions.push(`status = $${values.length}`);
+        conditions.push(`c.status = $${values.length}`);
     }
 
     if (typeof search === "string" && search.trim()) {
         values.push(`%${search.trim().toLowerCase()}%`);
         const idx = values.length;
         conditions.push(
-            `(LOWER(name) LIKE $${idx} OR LOWER(country) LIKE $${idx} OR LOWER(short_code) LIKE $${idx} OR LOWER(stadium) LIKE $${idx})`
+            `(LOWER(c.name) LIKE $${idx} OR LOWER(c.country) LIKE $${idx} OR LOWER(c.short_code) LIKE $${idx} OR LOWER(c.stadium) LIKE $${idx})`
         );
     }
 
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
     const result = await pool.query(
-        `SELECT * FROM clubs ${whereClause} ORDER BY ucl_titles DESC, name ASC`,
+        `SELECT c.id, c.name, c.short_code, c.country, c.stadium, c.manager,
+                c.ucl_titles, c.founded_year, c.status, c.created_by,
+                c.created_at, c.updated_at,
+                (c.dossier_path IS NOT NULL) AS has_dossier,
+                COUNT(cf.id)::int AS follower_count,
+                COALESCE(BOOL_OR(cf.user_id = $1), false) AS is_following
+         FROM clubs c
+         LEFT JOIN club_follows cf ON cf.club_id = c.id
+         ${whereClause}
+         GROUP BY c.id
+         ORDER BY c.ucl_titles DESC, c.name ASC`,
         values
     );
     return result.rows.map(mapClubRow);
 }
 
 /**
- * Retrieves a single club by numeric ID.
+ * Retrieves the raw club database row by numeric ID (includes dossier_path for internal ops).
  */
-export async function findById(id) {
+export async function findRawById(id) {
     const result = await pool.query("SELECT * FROM clubs WHERE id = $1", [id]);
+    return result.rows[0] ?? null;
+}
+
+/**
+ * Retrieves a single club by numeric ID with public fields.
+ */
+export async function findById(id, userId = null) {
+    const result = await pool.query(
+        `SELECT c.id, c.name, c.short_code, c.country, c.stadium, c.manager,
+                c.ucl_titles, c.founded_year, c.status, c.created_by,
+                c.created_at, c.updated_at,
+                (c.dossier_path IS NOT NULL) AS has_dossier,
+                COUNT(cf.id)::int AS follower_count,
+                COALESCE(BOOL_OR(cf.user_id = $2), false) AS is_following
+         FROM clubs c
+         LEFT JOIN club_follows cf ON cf.club_id = c.id
+         WHERE c.id = $1
+         GROUP BY c.id`,
+        [id, userId]
+    );
     return mapClubRow(result.rows[0]);
 }
 
@@ -296,12 +344,86 @@ export async function update(
 }
 
 /**
- * Deletes a club record by ID and returns the removed club or null.
+ * Deletes a club record by ID and returns the raw removed row (so dossier PDF can be cleaned up).
  */
 export async function remove(id) {
     const result = await pool.query(
         "DELETE FROM clubs WHERE id = $1 RETURNING *",
         [id]
     );
+    return result.rows[0] ?? null;
+}
+
+/**
+ * Updates or clears the club's PDF dossier path.
+ */
+export async function setDossier(id, dossierPath) {
+    const result = await pool.query(
+        `UPDATE clubs
+         SET dossier_path = $1,
+             updated_at = NOW()
+         WHERE id = $2
+         RETURNING *`,
+        [dossierPath, id]
+    );
     return mapClubRow(result.rows[0]);
+}
+
+/**
+ * Follows a club for a supporter user.
+ */
+export async function follow(userId, clubId) {
+    const result = await pool.query(
+        `INSERT INTO club_follows (user_id, club_id)
+         VALUES ($1, $2)
+         RETURNING *`,
+        [userId, clubId]
+    );
+    return result.rows[0];
+}
+
+/**
+ * Removes a club follow record for a supporter user.
+ */
+export async function unfollow(userId, clubId) {
+    const result = await pool.query(
+        `DELETE FROM club_follows
+         WHERE user_id = $1 AND club_id = $2
+         RETURNING *`,
+        [userId, clubId]
+    );
+    return result.rows[0] ?? null;
+}
+
+/**
+ * Checks whether a user follows a given club.
+ */
+export async function isFollowing(userId, clubId) {
+    const result = await pool.query(
+        "SELECT 1 FROM club_follows WHERE user_id = $1 AND club_id = $2",
+        [userId, clubId]
+    );
+    return result.rowCount > 0;
+}
+
+/**
+ * Lists users following a specific club (for admin view).
+ */
+export async function listFollowers(clubId) {
+    const result = await pool.query(
+        `SELECT u.id, u.name, u.email, u.role, u.avatar_path, cf.created_at AS followed_at
+         FROM club_follows cf
+         JOIN users u ON u.id = cf.user_id
+         WHERE cf.club_id = $1
+         ORDER BY cf.created_at DESC`,
+        [clubId]
+    );
+    return result.rows.map((row) => ({
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        role: row.role,
+        avatarPath: row.avatar_path ?? null,
+        followedAt: row.followed_at
+    }));
 }

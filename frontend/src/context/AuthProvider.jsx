@@ -33,12 +33,16 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }
 
+  function updateUser(nextUser) {
+    setUser(nextUser);
+  }
+
   const isAdmin = user?.role === "admin";
   const role = user?.role ?? null;
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, isAdmin, role, login, register, logout }}
+      value={{ user, loading, isAdmin, role, login, register, logout, updateUser }}
     >
       {children}
     </AuthContext.Provider>
