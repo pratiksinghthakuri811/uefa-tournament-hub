@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, FileText, Lock, ShieldCheck, Trophy } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Container from "../components/layout/Container";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -89,37 +89,30 @@ export default function Terms() {
                 tournament stats, and trivia features.
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ucl-gold/30 bg-ucl-gold/10 px-3.5 py-1.5 text-xs font-semibold text-ucl-gold">
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Effective Sprint 2 • 2026</span>
+            <span className="rounded border border-ucl-gold/30 bg-ucl-gold/10 px-3 py-1.5 text-xs font-semibold text-ucl-gold">
+              Effective 2026
             </span>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-ucl-border bg-ucl-bg/60 p-4">
-              <ShieldCheck
-                className="h-5 w-5 text-ucl-gold"
-                aria-hidden="true"
-              />
-              <p className="mt-2 text-sm font-semibold text-white">
+            <div className="rounded-lg border border-ucl-border bg-ucl-bg/60 p-4">
+              <p className="text-sm font-semibold text-white">
                 Cookie Security
               </p>
               <p className="mt-1 text-xs text-slate-400">
                 HTTP-only JWT sessions &amp; bcrypt password hashing.
               </p>
             </div>
-            <div className="rounded-xl border border-ucl-border bg-ucl-bg/60 p-4">
-              <Trophy className="h-5 w-5 text-ucl-gold" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-white">
+            <div className="rounded-lg border border-ucl-border bg-ucl-bg/60 p-4">
+              <p className="text-sm font-semibold text-white">
                 Academic Showcase
               </p>
               <p className="mt-1 text-xs text-slate-400">
                 Built as a full-stack student project for tournament fans.
               </p>
             </div>
-            <div className="rounded-xl border border-ucl-border bg-ucl-bg/60 p-4">
-              <Lock className="h-5 w-5 text-ucl-gold" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-white">
+            <div className="rounded-lg border border-ucl-border bg-ucl-bg/60 p-4">
+              <p className="text-sm font-semibold text-white">
                 Minimal Data
               </p>
               <p className="mt-1 text-xs text-slate-400">

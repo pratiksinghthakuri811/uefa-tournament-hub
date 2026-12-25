@@ -6,7 +6,7 @@ export default function AuthCard({
   footer,
 }) {
   return (
-    <div className="w-full rounded-2xl border border-ucl-border bg-ucl-surface p-6 shadow-2xl shadow-black/40 sm:p-8">
+    <div className="w-full rounded-lg border border-ucl-border bg-ucl-surface p-6 sm:p-7">
       {eyebrow && (
         <p className="text-[11px] font-bold tracking-[0.16em] text-ucl-gold uppercase">
           {eyebrow}

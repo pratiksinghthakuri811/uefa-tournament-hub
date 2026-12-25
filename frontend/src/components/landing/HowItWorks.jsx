@@ -2,45 +2,50 @@ import Container from "../layout/Container";
 
 const steps = [
   {
-    title: "Create your fan account",
-    text: "Pick your display name, favorite Champions League club, and set a secure password in under a minute.",
+    code: "STEP 01",
+    title: "Register & pick your club",
+    text: "Create a validated supporter profile with your favorite Champions League side and password rules.",
   },
   {
-    title: "Sign in with protected sessions",
-    text: "Authenticate through our Express & PostgreSQL API with HTTP-only JWT cookies.",
+    code: "STEP 02",
+    title: "Authenticate via JWT cookie",
+    text: "Sign in with HTTP-only session cookies and role claims ('fan' or 'admin') issued by Express & PostgreSQL.",
   },
   {
-    title: "Track stats & matchday trivia",
-    text: "Access your saved Golden Boot picks, club trophy rankings, and quiz streaks from any device.",
+    code: "STEP 03",
+    title: "Browse or administer the hub",
+    text: "Fans search clubs, track fixtures, and play trivia; admins run full CRUD and manage user roles.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-20 py-16 sm:py-20">
+    <section id="how" className="scroll-mt-16 py-14 sm:py-16">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
-            How It Works
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Kick off in three steps
-          </h2>
+        <div className="flex flex-col justify-between gap-2 pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+              Access Architecture
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              From kick-off to role-based control
+            </h2>
+          </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {steps.map((step, index) => (
+        <div className="grid gap-4 md:grid-cols-3">
+          {steps.map((step) => (
             <div
-              key={step.title}
-              className="rounded-2xl border border-ucl-border bg-ucl-surface p-6 text-center"
+              key={step.code}
+              className="rounded-lg border border-ucl-border bg-ucl-surface p-5"
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-ucl-gold text-base font-extrabold text-ucl-bg">
-                {index + 1}
-              </div>
-              <h3 className="mt-4 text-lg font-bold text-white">
+              <p className="text-[11px] font-bold tracking-widest text-ucl-gold uppercase tabular-nums">
+                {step.code}
+              </p>
+              <h3 className="mt-2 text-base font-bold text-white">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
                 {step.text}
               </p>
             </div>

@@ -4,25 +4,27 @@ import Button from "../ui/Button";
 
 export default function CallToAction() {
   return (
-    <section className="pb-16 sm:pb-20">
+    <section className="pb-14 sm:pb-16">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl border border-ucl-gold/30 bg-gradient-to-br from-ucl-surface-elevated via-ucl-surface to-ucl-bg px-6 py-12 text-center shadow-2xl shadow-black/40 sm:px-12">
-          <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
-            Ready For Matchday
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Join the UEFA Tournament Hub
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-            Create your free supporter profile to save Golden Boot projections,
-            track your club, and unlock matchday trivia.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-ucl-gold/30 bg-ucl-surface px-6 py-8 sm:flex-row sm:items-center sm:px-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+              Matchday Access
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
+              Ready to step into the Broadcast Room?
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Sign in as a fan to explore the PostgreSQL Clubs Directory, or use
+              your administrator account to manage clubs and user roles.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
             <Button as={Link} to="/register">
               Create Fan Account
             </Button>
-            <Button as={Link} to="/terms" variant="secondary">
-              Read Terms &amp; Conditions
+            <Button as={Link} to="/login" variant="secondary">
+              Sign In
             </Button>
           </div>
         </div>
