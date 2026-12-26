@@ -8,13 +8,13 @@ const steps = [
   },
   {
     code: "STEP 02",
-    title: "Authenticate via JWT cookie",
-    text: "Sign in with HTTP-only session cookies and role claims ('fan' or 'admin') issued by Express & PostgreSQL.",
+    title: "Sign in to your account",
+    text: "Access your supporter or administrator session with secure HTTP-only cookies and role permissions.",
   },
   {
     code: "STEP 03",
     title: "Browse or administer the hub",
-    text: "Fans search clubs, track fixtures, and play trivia; admins run full CRUD and manage user roles.",
+    text: "Fans search clubs, track fixtures, and play trivia; admins manage clubs, fixtures, and user roles.",
   },
 ];
 

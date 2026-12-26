@@ -107,7 +107,7 @@ export default function Predictions() {
         <div className="flex flex-col justify-between gap-4 border-b border-ucl-border pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.16em] text-ucl-accent uppercase">
-              {isAdmin ? "Moderation Console // All Users" : "Supporter CRUD Desk"}
+              {isAdmin ? "Moderation Console // All Users" : "Supporter Matchday Calls"}
             </p>
             <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ucl-text sm:text-3xl">
               Matchday Score Predictions
@@ -115,7 +115,7 @@ export default function Predictions() {
             <p className="mt-1 text-xs text-ucl-muted sm:text-sm">
               {isAdmin
                 ? "Review, edit, or moderate supporter score calls across all fixtures."
-                : "Create, edit, and track your own Champions League score predictions in PostgreSQL."}
+                : "Create, edit, and track your Champions League score predictions."}
             </p>
           </div>
 

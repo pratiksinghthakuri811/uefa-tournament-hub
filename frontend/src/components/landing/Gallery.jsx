@@ -4,28 +4,28 @@ import Container from "../layout/Container";
 
 const GALLERY_FRAMES = [
   {
-    src: "/gallery/stadium-night.jpg",
-    code: "CAM 01",
-    title: "Floodlight Kickoff",
-    subtitle: "Elevated stadium sweep moments before the anthem sounds",
+    src: "/gallery/player-suarez.jpg",
+    code: "SCP • #97",
+    title: "Luis Suárez",
+    subtitle: "Sporting CP forward celebrating under the European floodlights",
   },
   {
-    src: "/gallery/tunnel-walkout.jpg",
-    code: "CAM 02",
-    title: "Players' Tunnel",
-    subtitle: "Matchnight walkout corridor illuminated ahead of Round of 16",
+    src: "/gallery/player-mbappe.jpg",
+    code: "RMA • #9",
+    title: "Kylian Mbappé",
+    subtitle: "Real Madrid forward leading the knockout attack",
   },
   {
-    src: "/gallery/matchnight-pitch.jpg",
-    code: "CAM 03",
-    title: "Center Circle Turf",
-    subtitle: "Pitch-side macro capture on a rain-slicked European evening",
+    src: "/gallery/player-raphinha.jpg",
+    code: "FCB • #11",
+    title: "Raphinha",
+    subtitle: "FC Barcelona winger in Champions League form",
   },
   {
-    src: "/gallery/broadcast-desk.jpg",
-    code: "CAM 04",
-    title: "Broadcast Studio",
-    subtitle: "Glass-fronted commentary suite overlooking the knockout arena",
+    src: "/gallery/player-haaland.jpg",
+    code: "MCI • #9",
+    title: "Erling Haaland",
+    subtitle: "Manchester City striker celebrating a matchnight goal",
   },
 ];
 
@@ -61,15 +61,15 @@ export default function Gallery() {
               onClick={() => setActiveFrame(frame)}
               className="group overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface text-left shadow-[0_1px_2px_rgba(21,23,28,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ucl-accent/45 hover:shadow-[0_8px_20px_-6px_rgba(19,41,75,0.12)] cursor-pointer"
             >
-              <div className="relative aspect-3/2 w-full overflow-hidden bg-ucl-bg">
+              <div className="relative aspect-4/5 w-full overflow-hidden bg-ucl-bg">
                 <img
                   src={frame.src}
                   alt={frame.title}
                   width="900"
-                  height="600"
+                  height="1125"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                 <div className="absolute top-2.5 left-2.5 rounded border border-ucl-border bg-ucl-surface/95 px-2 py-0.5 text-[10px] font-bold tracking-wider text-ucl-accent uppercase shadow-xs">
@@ -126,7 +126,7 @@ export default function Gallery() {
             <img
               src={activeFrame.src}
               alt={activeFrame.title}
-              className="aspect-3/2 w-full object-cover"
+              className="max-h-[75vh] w-full bg-ucl-bg object-contain"
             />
             <p className="border-t border-ucl-border bg-ucl-surface-muted px-5 py-3 text-xs text-ucl-muted">
               {activeFrame.subtitle}

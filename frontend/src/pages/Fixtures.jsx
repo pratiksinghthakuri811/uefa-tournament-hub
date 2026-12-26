@@ -106,7 +106,7 @@ export default function Fixtures() {
           <div className="absolute inset-0 flex flex-col justify-end p-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-bold tracking-[0.18em] text-white/80 uppercase">
-                2025–26 Matchweek Feed // PostgreSQL
+                2025–26 Matchweek Feed
               </p>
               <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 Fixtures &amp; Results
@@ -212,7 +212,7 @@ export default function Fixtures() {
         <div className="mt-6 divide-y divide-ucl-border overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface shadow-[0_1px_2px_rgba(21,23,28,0.04)]">
           {loading ? (
             <p className="p-8 text-center text-xs text-ucl-muted">
-              Loading fixtures from PostgreSQL...
+              Loading fixtures...
             </p>
           ) : fixtures.length === 0 ? (
             <p className="p-8 text-center text-xs text-ucl-muted">

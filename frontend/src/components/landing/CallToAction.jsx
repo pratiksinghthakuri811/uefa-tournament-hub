@@ -15,8 +15,8 @@ export default function CallToAction() {
               Ready to step into the Broadcast Room?
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-ucl-muted sm:text-sm">
-              Sign in as a fan to explore the PostgreSQL Clubs Directory, or use
-              your administrator account to manage clubs and user roles.
+              Sign in as a fan to explore the Clubs Directory, or use your
+              administrator account to manage clubs and user roles.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

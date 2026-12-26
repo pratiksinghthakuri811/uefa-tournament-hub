@@ -29,7 +29,7 @@ export default function TrophyLeaders() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ucl-muted">
               Six clubs account for 43 European Cup triumphs. Sign in to open
-              the full PostgreSQL directory, filter by knockout stage, or manage
+              the full clubs directory, filter by knockout stage, or manage
               entries as a hub administrator.
             </p>
             <div className="mt-6">

@@ -80,9 +80,11 @@ export async function login(req, res) {
         throw new AppError("Invalid email or password", 401);
     }
 
-    res.cookie(COOKIE_NAME, signToken(user.id), cookieOptions);
+    const token = signToken(user.id);
+    res.cookie(COOKIE_NAME, token, cookieOptions);
     return res.json({
         message: "Logged in successfully",
+        token,
         user: publicUser(user)
     });
 }

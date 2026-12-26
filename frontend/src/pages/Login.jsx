@@ -9,7 +9,7 @@ import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
-import loginStarball from "../assets/login-starball.jpg";
+import ronaldoCutout from "../assets/ronaldo-cutout.png";
 
 export default function Login() {
   const { login } = useAuth();
@@ -61,12 +61,12 @@ export default function Login() {
   return (
     <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
-        <div className="mx-auto grid max-w-7xl items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="overflow-hidden rounded-lg border border-ucl-border bg-[#071430] lg:col-span-6">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="hidden items-center justify-center lg:col-span-6 lg:flex">
             <img
-              src={loginStarball}
-              alt="Illuminated UEFA Champions League style starball graphic"
-              className="h-full min-h-[260px] w-full object-cover object-right sm:min-h-[380px]"
+              src={ronaldoCutout}
+              alt="Cristiano Ronaldo celebrating on a European night"
+              className="max-h-[580px] w-full object-contain drop-shadow-[0_18px_28px_rgba(19,41,75,0.18)]"
             />
           </div>
 

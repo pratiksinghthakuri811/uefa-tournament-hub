@@ -4,21 +4,21 @@ import FeatureCard from "./FeatureCard";
 const modules = [
   {
     title: "Clubs Directory & Dossiers",
-    tag: "Admin CRUD + PDF",
+    tag: "Clubs + PDF",
     to: "/clubs",
     description:
       "Search, follow clubs, and unlock scouting dossier PDFs. Admins manage club entries, PDF uploads, and follower lists.",
   },
   {
     title: "Fixtures & Match Briefs",
-    tag: "PostgreSQL Schedule",
+    tag: "Matchday Schedule",
     to: "/fixtures",
     description:
-      "Live database fixtures with stage filters, favorite-club highlights, admin CRUD controls, and downloadable match brief PDFs.",
+      "Matchday fixtures with stage filters, favorite-club highlights, admin controls, and downloadable match brief PDFs.",
   },
   {
     title: "Matchday Score Predictions",
-    tag: "User & Admin CRUD",
+    tag: "Score Calls",
     to: "/predictions",
     description:
       "Supporters log, edit, and delete score calls per tie while admins review and moderate predictions across the hub.",

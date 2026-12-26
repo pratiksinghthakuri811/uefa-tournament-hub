@@ -175,11 +175,12 @@ export default function Dashboard() {
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
               <div>
                 <h2 className="text-base font-bold text-ucl-text">
-                  Live PostgreSQL Clubs Snapshot
+                  Clubs Snapshot
                 </h2>
                 <p className="text-xs text-ucl-muted">
-                  Loaded from <code>/api/clubs</code>
-                  {topClub ? ` • Leader: ${topClub.name} (${topClub.uclTitles})` : ""}
+                  {topClub
+                    ? `Leader: ${topClub.name} (${topClub.uclTitles} titles)`
+                    : "All-time European Cup standings"}
                 </p>
               </div>
               <Link
@@ -194,7 +195,7 @@ export default function Dashboard() {
 
             {loadingClubs ? (
               <div className="rounded-lg border border-ucl-border bg-ucl-surface p-6 text-xs text-ucl-muted">
-                Loading clubs from API...
+                Loading clubs...
               </div>
             ) : (
               <div className="overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">

@@ -10,7 +10,7 @@ import Select from "../components/ui/Select";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateAvatarFile, validateRegister } from "../utils/validators";
-import registerBall from "../assets/register-ball.jpg";
+import messiCutout from "../assets/messi-cutout.png";
 
 const uclClubs = [
   { value: "Real Madrid", label: "Real Madrid (15 Trophies)" },
@@ -113,12 +113,12 @@ export default function Register() {
   return (
     <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
-        <div className="mx-auto grid max-w-7xl items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="overflow-hidden rounded-lg border border-ucl-border bg-[#0b133d] lg:col-span-5">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="hidden items-center justify-center lg:col-span-5 lg:flex">
             <img
-              src={registerBall}
-              alt="Neon geometric football artwork streaking across a dark blue grid"
-              className="h-full min-h-[260px] w-full object-cover object-right sm:min-h-[380px]"
+              src={messiCutout}
+              alt="Lionel Messi holding up his number 10 shirt"
+              className="max-h-[680px] w-full object-contain drop-shadow-[0_18px_28px_rgba(19,41,75,0.18)]"
             />
           </div>
 
@@ -126,7 +126,7 @@ export default function Register() {
             <AuthCard
               eyebrow="Fan Registration"
               title="Create Fan Account"
-              subtitle="Upload your supporter photo and complete your PostgreSQL profile."
+              subtitle="Upload your supporter photo and complete your profile."
               footer={
                 <>
                   Already have an account?{" "}
