@@ -10,7 +10,7 @@ import Select from "../components/ui/Select";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateAvatarFile, validateRegister } from "../utils/validators";
-import registerTrophy from "../assets/register-trophy.jpg";
+import registerBall from "../assets/register-ball.jpg";
 
 const uclClubs = [
   { value: "Real Madrid", label: "Real Madrid (15 Trophies)" },
@@ -26,12 +26,6 @@ const uclClubs = [
   { value: "Manchester City", label: "Manchester City (1 Trophy)" },
   { value: "Arsenal", label: "Arsenal (Contender)" },
   { value: "Other Club", label: "Other European Club" },
-];
-
-const promoHighlights = [
-  "Follow UEFA clubs and unlock scouting dossier PDFs",
-  "Create, edit, and track matchday score predictions",
-  "Save Golden Boot projections & trivia high scores",
 ];
 
 export default function Register() {
@@ -119,43 +113,13 @@ export default function Register() {
   return (
     <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface lg:col-span-5">
-            <div className="relative min-h-[440px] sm:min-h-[580px]">
-              <img
-                src={registerTrophy}
-                alt="Most UEFA Champions League Titles club ranking and silver trophy"
-                className="absolute inset-0 h-full w-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg via-ucl-bg/80 to-transparent" />
-
-              <div className="relative flex h-full min-h-[440px] flex-col justify-end p-6 sm:min-h-[580px]">
-                <div className="border-l-4 border-ucl-gold pl-4">
-                  <p className="text-[11px] font-bold tracking-widest text-ucl-gold uppercase">
-                    Supporter Onboarding
-                  </p>
-                  <h2 className="mt-1 text-2xl font-extrabold leading-tight text-white">
-                    Join the Broadcast Hub.
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                    Fan accounts require a profile picture during registration.
-                    Admin profile pictures remain optional.
-                  </p>
-                </div>
-
-                <ul className="mt-5 space-y-2 border-t border-ucl-border/80 pt-4">
-                  {promoHighlights.map((text) => (
-                    <li
-                      key={text}
-                      className="flex items-start gap-2 text-xs text-slate-200"
-                    >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ucl-gold" />
-                      <span>{text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+        <div className="mx-auto grid max-w-7xl items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="overflow-hidden rounded-lg border border-ucl-border bg-[#0b133d] lg:col-span-5">
+            <img
+              src={registerBall}
+              alt="Neon geometric football artwork streaking across a dark blue grid"
+              className="h-full min-h-[260px] w-full object-cover object-right sm:min-h-[380px]"
+            />
           </div>
 
           <div className="lg:col-span-7">
@@ -168,7 +132,7 @@ export default function Register() {
                   Already have an account?{" "}
                   <Link
                     to="/login"
-                    className="font-semibold text-ucl-gold hover:text-ucl-gold-hover"
+                    className="font-semibold text-ucl-accent hover:text-ucl-accent-hover underline-offset-2 hover:underline"
                   >
                     Sign in
                   </Link>
@@ -182,16 +146,16 @@ export default function Register() {
               >
                 <Alert>{serverError}</Alert>
 
-                <div className="rounded-md border border-ucl-border bg-ucl-bg p-3.5">
+                <div className="rounded-md border border-ucl-border bg-ucl-surface-muted p-3.5">
                   <div className="flex flex-col items-start gap-3.5 sm:flex-row sm:items-center">
                     {avatarPreview ? (
                       <img
                         src={avatarPreview}
                         alt="Selected supporter profile preview"
-                        className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-ucl-gold"
+                        className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-ucl-accent"
                       />
                     ) : (
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-dashed border-ucl-gold/50 bg-ucl-surface text-ucl-gold">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-dashed border-ucl-accent/50 bg-ucl-accent/5 text-ucl-accent">
                         <Camera className="h-6 w-6" aria-hidden="true" />
                       </div>
                     )}
@@ -200,11 +164,11 @@ export default function Register() {
                       <div className="flex flex-wrap items-center gap-2">
                         <label
                           htmlFor="register-avatar"
-                          className="text-xs font-semibold text-slate-200"
+                          className="text-xs font-semibold text-ucl-text"
                         >
                           Profile Picture *
                         </label>
-                        <span className="rounded border border-ucl-gold/40 bg-ucl-gold/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-ucl-gold uppercase">
+                        <span className="rounded border border-ucl-accent/30 bg-ucl-accent/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-ucl-accent uppercase">
                           Mandatory
                         </span>
                       </div>
@@ -213,15 +177,15 @@ export default function Register() {
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         onChange={handleAvatarChange}
-                        className="block w-full text-xs text-slate-300 file:mr-3 file:cursor-pointer file:rounded file:border file:border-ucl-border file:bg-ucl-input file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:border-ucl-gold/60 hover:file:text-ucl-gold"
+                        className="block w-full text-xs text-ucl-muted file:mr-3 file:cursor-pointer file:rounded file:border file:border-ucl-border file:bg-ucl-surface file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-ucl-text hover:file:border-ucl-accent hover:file:text-ucl-accent"
                       />
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-ucl-muted">
                         JPG, PNG, or WebP up to 2 MB.
                       </p>
                     </div>
                   </div>
                   {errors.avatar && (
-                    <p className="mt-2 text-xs text-red-400">{errors.avatar}</p>
+                    <p className="mt-2 text-xs text-ucl-live">{errors.avatar}</p>
                   )}
                 </div>
 
@@ -287,26 +251,26 @@ export default function Register() {
                 </div>
 
                 <div>
-                  <label className="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
+                  <label className="flex items-start gap-2.5 text-xs text-ucl-muted cursor-pointer select-none">
                     <input
                       type="checkbox"
                       name="acceptedTerms"
                       checked={form.acceptedTerms}
                       onChange={handleChange}
-                      className="mt-0.5 h-4 w-4 rounded border-ucl-border bg-ucl-input accent-ucl-gold"
+                      className="mt-0.5 h-4 w-4 rounded border-ucl-border bg-ucl-surface accent-ucl-accent"
                     />
                     <span>
                       I agree to the{" "}
                       <Link
                         to="/terms"
-                        className="font-semibold text-ucl-gold underline-offset-2 hover:underline"
+                        className="font-semibold text-ucl-accent underline-offset-2 hover:underline"
                       >
                         Terms &amp; Conditions
                       </Link>{" "}
                       and{" "}
                       <Link
                         to="/terms#privacy"
-                        className="font-semibold text-ucl-gold underline-offset-2 hover:underline"
+                        className="font-semibold text-ucl-accent underline-offset-2 hover:underline"
                       >
                         Privacy Notice
                       </Link>
@@ -314,7 +278,7 @@ export default function Register() {
                     </span>
                   </label>
                   {errors.acceptedTerms && (
-                    <p className="mt-1 text-xs text-red-400">
+                    <p className="mt-1 text-xs text-ucl-live">
                       {errors.acceptedTerms}
                     </p>
                   )}

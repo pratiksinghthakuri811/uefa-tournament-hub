@@ -16,20 +16,20 @@ import { useAuth } from "../hooks/useAuth";
 
 function getPredictionStatus(pred) {
   if (pred.fixtureStatus !== "Full Time") {
-    return { label: "Pending", style: "border-ucl-border bg-ucl-bg text-slate-300" };
+    return { label: "Pending", style: "border-ucl-border bg-ucl-bg text-ucl-muted" };
   }
   const exact =
     pred.predictedHomeScore === pred.actualHomeScore &&
     pred.predictedAwayScore === pred.actualAwayScore;
   if (exact) {
-    return { label: "Exact Score", style: "border-ucl-gold/50 bg-ucl-gold/15 text-ucl-gold" };
+    return { label: "Exact Score", style: "border-ucl-accent/40 bg-ucl-accent/10 text-ucl-accent" };
   }
   const predDiff = Math.sign(pred.predictedHomeScore - pred.predictedAwayScore);
   const actualDiff = Math.sign(pred.actualHomeScore - pred.actualAwayScore);
   if (predDiff === actualDiff) {
-    return { label: "Correct Result", style: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" };
+    return { label: "Correct Result", style: "border-emerald-300 bg-emerald-50 text-emerald-800" };
   }
-  return { label: "Missed", style: "border-red-500/30 bg-red-500/10 text-red-300" };
+  return { label: "Missed", style: "border-red-200 bg-red-50 text-ucl-live" };
 }
 
 export default function Predictions() {
@@ -106,13 +106,13 @@ export default function Predictions() {
       <Container>
         <div className="flex flex-col justify-between gap-4 border-b border-ucl-border pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+            <p className="text-xs font-bold tracking-[0.16em] text-ucl-accent uppercase">
               {isAdmin ? "Moderation Console // All Users" : "Supporter CRUD Desk"}
             </p>
-            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ucl-text sm:text-3xl">
               Matchday Score Predictions
             </h1>
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+            <p className="mt-1 text-xs text-ucl-muted sm:text-sm">
               {isAdmin
                 ? "Review, edit, or moderate supporter score calls across all fixtures."
                 : "Create, edit, and track your own Champions League score predictions in PostgreSQL."}
@@ -130,28 +130,28 @@ export default function Predictions() {
           </Button>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 divide-x divide-ucl-border rounded-lg border border-ucl-border bg-ucl-surface text-xs tabular-nums">
+        <div className="mt-5 grid grid-cols-3 divide-x divide-ucl-border overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface text-xs shadow-[0_1px_2px_rgba(21,23,28,0.04)] tabular-nums">
           <div className="px-4 py-3">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold text-ucl-muted uppercase">
               {isAdmin ? "Total Calls" : "Your Calls"}
             </p>
-            <p className="mt-1 text-lg font-extrabold text-white">
+            <p className="mt-1 text-lg font-extrabold text-ucl-text">
               {predictions.length}
             </p>
           </div>
           <div className="px-4 py-3">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold text-ucl-muted uppercase">
               Exact Scores
             </p>
-            <p className="mt-1 text-lg font-extrabold text-ucl-gold">
+            <p className="mt-1 text-lg font-extrabold text-ucl-accent">
               {exactCount}
             </p>
           </div>
           <div className="px-4 py-3">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold text-ucl-muted uppercase">
               Right Outcomes
             </p>
-            <p className="mt-1 text-lg font-extrabold text-emerald-400">
+            <p className="mt-1 text-lg font-extrabold text-emerald-700">
               {correctOutcomeCount}
             </p>
           </div>
@@ -180,15 +180,15 @@ export default function Predictions() {
 
         <div className="mt-6">
           {loading ? (
-            <div className="rounded-lg border border-ucl-border bg-ucl-surface p-8 text-center text-xs text-slate-400">
+            <div className="rounded-lg border border-ucl-border bg-ucl-surface p-8 text-center text-xs text-ucl-muted">
               Loading predictions...
             </div>
           ) : predictions.length === 0 ? (
             <div className="rounded-lg border border-ucl-border bg-ucl-surface p-10 text-center">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-ucl-text">
                 No match predictions logged yet.
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-ucl-muted">
                 Select a Champions League fixture and submit your score call above.
               </p>
             </div>
@@ -206,10 +206,10 @@ export default function Predictions() {
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-[10px] font-bold tracking-wider text-ucl-gold uppercase">
+                          <p className="text-[10px] font-bold tracking-wider text-ucl-accent uppercase">
                             {pred.stage} &bull; {pred.matchDate}
                           </p>
-                          <h2 className="mt-1 text-sm font-bold text-white">
+                          <h2 className="mt-1 text-sm font-bold text-ucl-text">
                             {pred.homeClub} vs {pred.awayClub}
                           </h2>
                         </div>
@@ -221,26 +221,26 @@ export default function Predictions() {
                       </div>
 
                       <div className="mt-4 flex items-center justify-between rounded-md border border-ucl-border bg-ucl-bg px-4 py-3 tabular-nums">
-                        <span className="text-xs font-bold text-slate-300">
+                        <span className="text-xs font-bold text-ucl-muted">
                           {pred.homeCode}
                         </span>
                         <div className="text-center">
-                          <p className="text-lg font-extrabold text-ucl-gold">
+                          <p className="text-lg font-extrabold text-ucl-accent">
                             {pred.predictedHomeScore} - {pred.predictedAwayScore}
                           </p>
                           {pred.fixtureStatus === "Full Time" && (
-                            <p className="text-[10px] text-slate-400">
+                            <p className="text-[10px] text-ucl-muted">
                               Actual: {pred.actualHomeScore} - {pred.actualAwayScore}
                             </p>
                           )}
                         </div>
-                        <span className="text-xs font-bold text-slate-300">
+                        <span className="text-xs font-bold text-ucl-muted">
                           {pred.awayCode}
                         </span>
                       </div>
 
                       {pred.note && (
-                        <p className="mt-3 text-xs leading-relaxed text-slate-300">
+                        <p className="mt-3 text-xs leading-relaxed text-ucl-muted">
                           &ldquo;{pred.note}&rdquo;
                         </p>
                       )}
@@ -255,7 +255,7 @@ export default function Predictions() {
                           }}
                           size="xs"
                         />
-                        <span className="truncate text-[11px] font-medium text-slate-400">
+                        <span className="truncate text-[11px] font-medium text-ucl-muted">
                           {pred.userName}
                         </span>
                       </div>
@@ -265,14 +265,14 @@ export default function Predictions() {
                           <button
                             type="button"
                             onClick={() => handleDelete(pred)}
-                            className="rounded border border-red-500/50 bg-red-500/20 px-2 py-1 text-[10px] font-bold text-red-200 hover:bg-red-500/30 cursor-pointer"
+                            className="rounded border border-red-300 bg-red-50 px-2 py-1 text-[10px] font-bold text-ucl-live hover:bg-red-100 cursor-pointer"
                           >
                             Confirm
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="rounded border border-ucl-border px-2 py-1 text-[10px] font-semibold text-slate-300 hover:bg-white/5 cursor-pointer"
+                            className="rounded border border-ucl-border px-2 py-1 text-[10px] font-semibold text-ucl-muted hover:bg-ucl-surface-muted cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -283,7 +283,7 @@ export default function Predictions() {
                             type="button"
                             onClick={() => openForm(pred)}
                             aria-label={`Edit prediction for ${pred.homeCode} vs ${pred.awayCode}`}
-                            className="inline-flex items-center gap-1 rounded border border-ucl-border px-2 py-1 text-[11px] font-semibold text-slate-200 hover:border-ucl-gold/50 hover:text-ucl-gold cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded border border-ucl-border px-2 py-1 text-[11px] font-semibold text-ucl-text hover:border-ucl-accent/60 hover:text-ucl-accent cursor-pointer"
                           >
                             <Pencil className="h-3 w-3" aria-hidden="true" />
                             <span>Edit</span>
@@ -292,7 +292,7 @@ export default function Predictions() {
                             type="button"
                             onClick={() => setConfirmDeleteId(pred.id)}
                             aria-label={`Delete prediction for ${pred.homeCode} vs ${pred.awayCode}`}
-                            className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-red-300 hover:bg-red-500/15 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded border border-red-200 px-2 py-1 text-[11px] font-semibold text-ucl-live hover:bg-red-50 cursor-pointer"
                           >
                             <Trash2 className="h-3 w-3" aria-hidden="true" />
                             <span>Delete</span>

@@ -80,19 +80,19 @@ export default function FixtureForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-ucl-gold/30 bg-ucl-surface p-5 sm:p-6"
+      className="rounded-lg border border-ucl-accent/30 bg-ucl-surface p-5 sm:p-6"
     >
       <div className="mb-4 flex items-center justify-between border-b border-ucl-border pb-3">
         <div>
-          <p className="text-[11px] font-bold tracking-wider text-ucl-gold uppercase">
+          <p className="text-[11px] font-bold tracking-wider text-ucl-accent uppercase">
             Admin Fixture Manager
           </p>
-          <h2 className="text-lg font-bold text-white">{title}</h2>
+          <h2 className="text-lg font-bold text-ucl-text">{title}</h2>
         </div>
         <button
           type="button"
           onClick={onCancel}
-          className="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer"
+          className="text-xs font-semibold text-ucl-muted hover:text-ucl-text cursor-pointer"
         >
           Cancel
         </button>

@@ -68,7 +68,7 @@ export default function Terms() {
         <div className="mb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-ucl-gold transition-colors hover:text-ucl-gold-hover"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-ucl-accent transition-colors hover:text-ucl-accent-hover"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>
@@ -78,44 +78,44 @@ export default function Terms() {
         <Card className="p-6 sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ucl-border pb-6">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.16em] text-ucl-gold uppercase">
+              <p className="text-[11px] font-bold tracking-[0.16em] text-ucl-accent uppercase">
                 Legal &amp; Platform Guidelines
               </p>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ucl-text sm:text-4xl">
                 Terms &amp; Conditions
               </h1>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-ucl-muted">
                 Governing the use of UEFA Tournament Hub (UCL Hub) fan accounts,
                 tournament stats, and trivia features.
               </p>
             </div>
-            <span className="rounded border border-ucl-gold/30 bg-ucl-gold/10 px-3 py-1.5 text-xs font-semibold text-ucl-gold">
+            <span className="rounded border border-ucl-accent/30 bg-ucl-accent/10 px-3 py-1.5 text-xs font-semibold text-ucl-accent">
               Effective 2026
             </span>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-ucl-border bg-ucl-bg/60 p-4">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-ucl-text">
                 Cookie Security
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-ucl-muted">
                 HTTP-only JWT sessions &amp; bcrypt password hashing.
               </p>
             </div>
             <div className="rounded-lg border border-ucl-border bg-ucl-bg/60 p-4">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-ucl-text">
                 Academic Showcase
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-ucl-muted">
                 Built as a full-stack student project for tournament fans.
               </p>
             </div>
             <div className="rounded-lg border border-ucl-border bg-ucl-bg/60 p-4">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-ucl-text">
                 Minimal Data
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-ucl-muted">
                 Only profile name, email, role, and club preference stored.
               </p>
             </div>
@@ -126,17 +126,17 @@ export default function Terms() {
               <article
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-24 border-l-2 border-ucl-border pl-5 transition-colors hover:border-ucl-gold"
+                className="scroll-mt-24 border-l-2 border-ucl-border pl-5 transition-colors hover:border-ucl-accent"
               >
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-xs font-bold text-ucl-gold">
+                  <span className="text-xs font-bold text-ucl-accent">
                     {section.number}
                   </span>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-ucl-text">
                     {section.title}
                   </h2>
                 </div>
-                <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-slate-300">
+                <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-ucl-muted">
                   {section.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -146,7 +146,7 @@ export default function Terms() {
           </div>
 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-ucl-border pt-6 sm:flex-row sm:items-center">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-ucl-muted">
               Ready to create your supporter profile under these terms?
             </p>
             <div className="flex flex-wrap gap-3">

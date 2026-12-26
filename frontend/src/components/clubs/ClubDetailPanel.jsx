@@ -29,67 +29,53 @@ export default function ClubDetailPanel({
     }
   }
 
+  const details = [
+    { label: "UCL titles", value: club.uclTitles, className: "font-semibold tabular-nums" },
+    { label: "Stage", value: club.status },
+    { label: "Home ground", value: club.stadium },
+    { label: "Head coach", value: club.manager },
+    { label: "Founded", value: club.foundedYear, className: "tabular-nums" },
+    { label: "Followers", value: club.followerCount ?? 0, className: "tabular-nums" },
+  ];
+
   return (
-    <aside
-      aria-label={`${club.name} dossier`}
+    <section
+      aria-labelledby="club-detail-title"
       className="rounded-lg border border-ucl-border bg-ucl-surface p-5"
     >
-      <div className="flex items-start justify-between gap-3 border-b border-ucl-border pb-4">
-        <div>
-          <span className="inline-block rounded border border-ucl-gold/40 bg-ucl-gold/10 px-2 py-0.5 text-[11px] font-bold tracking-wider text-ucl-gold uppercase">
-            {club.shortCode}
-          </span>
-          <h2 className="mt-2 text-lg font-bold text-white">{club.name}</h2>
-          <p className="text-xs text-slate-400">{club.country}</p>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-xs text-ucl-muted">{club.shortCode}</p>
+          <h2
+            id="club-detail-title"
+            className="mt-1 font-display text-2xl font-medium text-ucl-text"
+          >
+            {club.name}
+          </h2>
+          <p className="mt-0.5 text-sm text-ucl-muted">{club.country}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close club details"
-          className="inline-flex h-8 w-8 items-center justify-center rounded border border-ucl-border text-slate-400 transition-colors hover:bg-white/5 hover:text-white cursor-pointer"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ucl-muted hover:bg-ucl-surface-muted hover:text-ucl-text cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
-      </div>
+      </header>
 
-      <dl className="mt-4 space-y-3 text-xs">
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-slate-400">UCL Titles</dt>
-          <dd className="font-bold text-ucl-gold tabular-nums">
-            {club.uclTitles}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-slate-400">Tournament Stage</dt>
-          <dd className="font-semibold text-white">{club.status}</dd>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-slate-400">Home Ground</dt>
-          <dd className="text-right font-medium text-slate-200">
-            {club.stadium}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-slate-400">Head Coach</dt>
-          <dd className="text-right font-medium text-slate-200">
-            {club.manager}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-slate-400">Founded</dt>
-          <dd className="font-medium text-slate-200 tabular-nums">
-            {club.foundedYear}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-slate-400">Followers</dt>
-          <dd className="font-semibold text-white tabular-nums">
-            {club.followerCount ?? 0}
-          </dd>
-        </div>
+      <dl className="mt-5 divide-y divide-ucl-border border-y border-ucl-border text-sm">
+        {details.map((item) => (
+          <div key={item.label} className="flex items-center justify-between gap-4 py-2.5">
+            <dt className="text-ucl-muted">{item.label}</dt>
+            <dd className={`text-right text-ucl-text ${item.className ?? ""}`}>
+              {item.value}
+            </dd>
+          </div>
+        ))}
       </dl>
 
-      <div className="mt-4 flex flex-col gap-2 border-t border-ucl-border pt-4">
+      <div className="mt-5 flex flex-col gap-2">
         {!isAdmin && (
           <Button
             type="button"
@@ -105,10 +91,10 @@ export default function ClubDetailPanel({
             )}
             <span>
               {followBusy
-                ? "Updating..."
+                ? "Updating…"
                 : club.isFollowing
-                  ? "Following Club"
-                  : "Follow Club"}
+                  ? "Following"
+                  : "Follow club"}
             </span>
           </Button>
         )}
@@ -123,19 +109,19 @@ export default function ClubDetailPanel({
             className="w-full"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
-            <span>Open Dossier PDF</span>
+            <span>Open dossier (PDF)</span>
           </Button>
         )}
 
         {!isAdmin && club.hasDossier && !club.isFollowing && (
-          <p className="text-[11px] text-slate-400">
-            Follow {club.name} to unlock its scouting dossier PDF.
+          <p className="text-xs text-ucl-muted">
+            Follow {club.name} to unlock its dossier.
           </p>
         )}
       </div>
 
       {isAdmin && (
-        <div className="mt-4 space-y-3">
+        <div className="mt-5 space-y-3 border-t border-ucl-border pt-5">
           <DossierUploader
             club={club}
             onChange={(updated) => onClubUpdated?.(updated)}
@@ -145,19 +131,19 @@ export default function ClubDetailPanel({
             type="button"
             variant="ghost"
             onClick={() => setShowFollowers((prev) => !prev)}
-            className="w-full justify-center text-xs"
+            className="w-full justify-center"
           >
             <Users className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {showFollowers
-                ? "Hide Followers"
-                : `View Followers (${club.followerCount ?? 0})`}
+                ? "Hide followers"
+                : `View followers (${club.followerCount ?? 0})`}
             </span>
           </Button>
 
           {showFollowers && <FollowersList key={club.id} clubId={club.id} />}
         </div>
       )}
-    </aside>
+    </section>
   );
 }

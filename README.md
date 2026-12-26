@@ -51,7 +51,7 @@ UEFA Tournament Hub/
     ├── public/gallery/    # stadium-night.jpg, tunnel-walkout.jpg, matchnight-pitch.jpg, broadcast-desk.jpg
     └── src/
         ├── api/           # client, auth, profile, clubs, fixtures, predictions, users
-        ├── assets/        # landing-stadium.jpg, login-hero.jpg, register-trophy.jpg
+        ├── assets/        # landing-stadium.jpg, login-starball.jpg, register-ball.jpg
         ├── components/    # auth/, clubs/, fixtures/, landing/, layout/, predictions/, profile/, ui/
         ├── context/       # AuthContext.js, AuthProvider.jsx
         ├── data/          # tournamentData.js

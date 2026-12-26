@@ -7,7 +7,7 @@ export default function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-sm text-slate-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-sm text-ucl-muted">
         Checking your UCL Hub session...
       </div>
     );

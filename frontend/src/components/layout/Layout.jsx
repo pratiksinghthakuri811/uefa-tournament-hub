@@ -4,7 +4,7 @@ import Footer from "./Footer";
 
 export default function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-ucl-bg text-slate-100">
+    <div className="flex min-h-screen flex-col bg-ucl-bg text-ucl-text">
       <Navbar />
       <main className="flex-1">
         <Outlet />

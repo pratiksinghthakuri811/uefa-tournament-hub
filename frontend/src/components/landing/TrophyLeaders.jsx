@@ -16,18 +16,18 @@ export default function TrophyLeaders() {
   return (
     <section
       id="honors"
-      className="scroll-mt-16 border-y border-ucl-border bg-ucl-surface/50 py-14 sm:py-16"
+      className="scroll-mt-16 border-y border-ucl-border bg-ucl-surface/65 py-16 sm:py-20"
     >
       <Container>
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-ucl-accent uppercase">
               European Cup Heritage
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ucl-text sm:text-3xl">
               All-Time Trophy Ledger
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <p className="mt-3 text-sm leading-relaxed text-ucl-muted">
               Six clubs account for 43 European Cup triumphs. Sign in to open
               the full PostgreSQL directory, filter by knockout stage, or manage
               entries as a hub administrator.
@@ -41,14 +41,14 @@ export default function TrophyLeaders() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">
+            <div className="overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface shadow-[0_1px_2px_rgba(21,23,28,0.04)]">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-ucl-border bg-ucl-bg text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                <thead className="border-b border-ucl-border bg-ucl-surface-muted text-[11px] font-bold tracking-wider text-ucl-muted uppercase">
                   <tr>
                     <th className="px-4 py-3">Pos</th>
                     <th className="px-4 py-3">Club</th>
                     <th className="hidden px-4 py-3 sm:table-cell">Nation</th>
-                    <th className="px-4 py-3 text-right text-ucl-gold">
+                    <th className="px-4 py-3 text-right text-ucl-accent">
                       Titles
                     </th>
                   </tr>
@@ -57,33 +57,33 @@ export default function TrophyLeaders() {
                   {clubHonors.map((item) => (
                     <tr
                       key={item.club}
-                      className="transition-colors hover:bg-white/[0.02]"
+                      className="transition-colors hover:bg-ucl-surface-muted"
                     >
-                      <td className="px-4 py-3 font-bold text-slate-500">
+                      <td className="px-4 py-3.5 font-bold text-ucl-muted">
                         {item.rank}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <span className="inline-flex w-10 justify-center rounded border border-ucl-border bg-ucl-bg py-0.5 text-[10px] font-bold text-ucl-gold">
+                          <span className="inline-flex w-10 justify-center rounded border border-ucl-border bg-ucl-bg py-0.5 text-[10px] font-bold text-ucl-accent">
                             {item.code}
                           </span>
-                          <span className="text-sm font-semibold text-white">
+                          <span className="text-sm font-semibold text-ucl-text">
                             {item.club}
                           </span>
                         </div>
                       </td>
-                      <td className="hidden px-4 py-3 text-slate-400 sm:table-cell">
+                      <td className="hidden px-4 py-3.5 text-ucl-muted sm:table-cell">
                         {item.country}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3.5 text-right">
                         <div className="inline-flex items-center gap-3">
                           <div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-ucl-bg sm:block">
                             <div
-                              className="h-full bg-ucl-gold"
+                              className="h-full rounded-full bg-ucl-accent"
                               style={{ width: `${(item.titles / 15) * 100}%` }}
                             />
                           </div>
-                          <span className="w-6 text-right text-sm font-extrabold text-ucl-gold">
+                          <span className="w-6 text-right text-sm font-extrabold text-ucl-accent">
                             {item.titles}
                           </span>
                         </div>

@@ -27,23 +27,23 @@ export default function FollowersList({ clubId }) {
 
   return (
     <div className="rounded-md border border-ucl-border bg-ucl-bg p-3">
-      <p className="mb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+      <p className="mb-2 text-[11px] font-bold tracking-wider text-ucl-muted uppercase">
         Club Followers ({followers.length})
       </p>
-      {loading && <p className="text-xs text-slate-400">Loading followers...</p>}
+      {loading && <p className="text-xs text-ucl-muted">Loading followers...</p>}
       <Alert>{error}</Alert>
       {!loading && !error && followers.length === 0 && (
-        <p className="text-xs text-slate-400">No supporters following yet.</p>
+        <p className="text-xs text-ucl-muted">No supporters following yet.</p>
       )}
       <ul className="mt-2 space-y-2.5">
         {followers.map((supporter) => (
           <li key={supporter.id} className="flex items-center gap-2.5">
             <Avatar user={supporter} size="xs" />
             <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-white">
+              <p className="truncate text-xs font-semibold text-ucl-text">
                 {supporter.name}
               </p>
-              <p className="truncate text-[11px] text-slate-400">
+              <p className="truncate text-[11px] text-ucl-muted">
                 {supporter.email}
               </p>
             </div>

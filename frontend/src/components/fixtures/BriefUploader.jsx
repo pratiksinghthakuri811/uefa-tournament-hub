@@ -71,13 +71,13 @@ export default function BriefUploader({ fixture, onChange }) {
           accept="application/pdf"
           onChange={handleChoose}
           aria-label={`Upload match brief PDF for ${fixture.homeCode} vs ${fixture.awayCode}`}
-          className="max-w-[210px] text-[11px] text-slate-300 file:mr-2 file:cursor-pointer file:rounded file:border file:border-ucl-border file:bg-ucl-input file:px-2.5 file:py-1 file:text-[10px] file:font-semibold file:text-white hover:file:border-ucl-gold/50"
+          className="max-w-[210px] text-[11px] text-ucl-muted file:mr-2 file:cursor-pointer file:rounded file:border file:border-ucl-border file:bg-ucl-surface file:px-2.5 file:py-1 file:text-[10px] file:font-semibold file:text-ucl-text hover:file:border-ucl-accent/60"
         />
         <button
           type="button"
           disabled={!file || busy}
           onClick={handleUpload}
-          className="inline-flex items-center gap-1 rounded border border-ucl-gold/40 bg-ucl-gold/10 px-2.5 py-1 text-[10px] font-bold text-ucl-gold hover:bg-ucl-gold/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-1 rounded border border-ucl-accent/35 bg-ucl-accent/10 px-2.5 py-1 text-[10px] font-bold text-ucl-accent hover:bg-ucl-accent/15 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           <FileUp className="h-3 w-3" aria-hidden="true" />
           <span>{busy ? "..." : "Upload Brief"}</span>
@@ -87,7 +87,7 @@ export default function BriefUploader({ fixture, onChange }) {
             type="button"
             disabled={busy}
             onClick={handleRemove}
-            className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[10px] font-semibold text-red-300 hover:bg-red-500/15 disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded border border-red-200 px-2 py-1 text-[10px] font-semibold text-ucl-live hover:bg-red-50 disabled:opacity-40 cursor-pointer"
           >
             <Trash2 className="h-3 w-3" aria-hidden="true" />
             <span>Remove PDF</span>

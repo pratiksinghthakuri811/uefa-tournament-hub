@@ -83,28 +83,28 @@ export default function Profile() {
   return (
     <section className="py-10 sm:py-12">
       <Container>
-        <div className="overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">
-          <div className="relative h-32 w-full sm:h-40">
+        <div className="overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface shadow-[0_1px_2px_rgba(21,23,28,0.04)]">
+          <div className="relative h-36 w-full sm:h-44">
             <img
               src="/gallery/tunnel-walkout.jpg"
               alt="Players tunnel leading onto a floodlit pitch"
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ucl-surface via-ucl-surface/65 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-2 px-6 pb-4 sm:flex-row sm:items-end">
+            <div className="absolute inset-0 bg-gradient-to-t from-ucl-accent/95 via-ucl-accent/60 to-ucl-accent/20" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-2 px-6 pb-5 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[11px] font-bold tracking-[0.16em] text-ucl-gold uppercase">
+                <p className="text-[11px] font-bold tracking-[0.18em] text-white/80 uppercase">
                   Supporter Identity
                 </p>
-                <h1 className="mt-0.5 text-2xl font-extrabold text-white sm:text-3xl">
+                <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   Your Profile
                 </h1>
               </div>
               <span
                 className={`inline-flex w-fit items-center rounded border px-2.5 py-1 text-[11px] font-bold uppercase ${
                   isAdmin
-                    ? "border-ucl-gold/40 bg-ucl-gold/10 text-ucl-gold"
-                    : "border-ucl-border bg-ucl-bg/90 text-slate-200"
+                    ? "border-white/30 bg-white/15 text-white"
+                    : "border-white/25 bg-black/25 text-white/95"
                 }`}
               >
                 {user.role} &bull; #{user.id}
@@ -123,9 +123,9 @@ export default function Profile() {
         )}
 
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className="rounded-lg border border-ucl-border bg-ucl-surface p-6 lg:col-span-5">
-            <h2 className="text-lg font-bold text-white">Profile Picture</h2>
-            <p className="mt-1 text-xs text-slate-400">
+          <div className="rounded-lg border border-ucl-border bg-ucl-surface p-6 shadow-[0_1px_2px_rgba(21,23,28,0.04)] lg:col-span-5">
+            <h2 className="text-lg font-bold text-ucl-text">Profile Picture</h2>
+            <p className="mt-1 text-xs text-ucl-muted">
               {isAdmin
                 ? "Administrators may optionally keep or remove a profile photo."
                 : "Mandatory for fan accounts. Upload a new image to replace your current photo."}
@@ -136,25 +136,25 @@ export default function Profile() {
 
             <dl className="mt-6 space-y-2.5 border-t border-ucl-border pt-5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-slate-400">Email</dt>
-                <dd className="break-all font-medium text-white">{user.email}</dd>
+                <dt className="text-ucl-muted">Email</dt>
+                <dd className="break-all font-medium text-ucl-text">{user.email}</dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-slate-400">Account Role</dt>
-                <dd className="font-bold uppercase text-ucl-gold">{user.role}</dd>
+                <dt className="text-ucl-muted">Account Role</dt>
+                <dd className="font-bold uppercase text-ucl-accent">{user.role}</dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-slate-400">Member Since</dt>
-                <dd className="font-medium text-slate-200 tabular-nums">
+                <dt className="text-ucl-muted">Member Since</dt>
+                <dd className="font-medium text-ucl-text tabular-nums">
                   {formatMemberSince(user.createdAt)}
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="rounded-lg border border-ucl-border bg-ucl-surface p-6 lg:col-span-7">
-            <h2 className="text-lg font-bold text-white">Account Details</h2>
-            <p className="mt-1 text-xs text-slate-400">
+          <div className="rounded-lg border border-ucl-border bg-ucl-surface p-6 shadow-[0_1px_2px_rgba(21,23,28,0.04)] lg:col-span-7">
+            <h2 className="text-lg font-bold text-ucl-text">Account Details</h2>
+            <p className="mt-1 text-xs text-ucl-muted">
               Update your broadcast display name and highlighted club preference.
             </p>
 

@@ -5,7 +5,7 @@ React + Vite + Tailwind CSS v4 frontend for **UEFA Tournament Hub (UCL Hub)**.
 ## Folder Structure
 
 - `src/api/` — HTTP client (`client.js`) and auth endpoint helpers (`auth.js`)
-- `src/assets/` — Tournament imagery (`landing-stadium.jpg`, `login-hero.jpg`, `register-trophy.jpg`)
+- `src/assets/` — Tournament imagery (`landing-stadium.jpg`, `login-starball.jpg`, `register-ball.jpg`)
 - `src/components/auth/` — Auth layout container (`AuthCard.jsx`)
 - `src/components/landing/` — Landing page sections (`Hero.jsx`, `Features.jsx`, `FeatureCard.jsx`, `TrophyLeaders.jsx`, `HowItWorks.jsx`, `CallToAction.jsx`)
 - `src/components/layout/` — Shared shell (`Layout.jsx`, `Navbar.jsx`, `Footer.jsx`, `Container.jsx`)

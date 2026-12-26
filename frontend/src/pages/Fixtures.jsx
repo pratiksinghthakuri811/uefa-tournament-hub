@@ -96,28 +96,28 @@ export default function Fixtures() {
   return (
     <section className="py-10 sm:py-12">
       <Container>
-        <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">
+        <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface shadow-[0_1px_2px_rgba(21,23,28,0.04)]">
           <img
             src="/gallery/matchnight-pitch.jpg"
             alt="Match ball resting on wet emerald football turf at night"
-            className="h-36 w-full object-cover object-center sm:h-44"
+            className="h-40 w-full object-cover object-center sm:h-48"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ucl-bg/95 via-ucl-bg/75 to-ucl-bg/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ucl-accent/95 via-ucl-accent/80 to-ucl-accent/35" />
           <div className="absolute inset-0 flex flex-col justify-end p-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+              <p className="text-xs font-bold tracking-[0.18em] text-white/80 uppercase">
                 2025–26 Matchweek Feed // PostgreSQL
               </p>
-              <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 Fixtures &amp; Results
               </h1>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
+              <p className="mt-1 text-xs text-white/80 sm:text-sm">
                 League Phase results, knockout ties, and downloadable matchday PDF briefs.
               </p>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-0">
               {user?.favoriteClub && (
-                <div className="rounded border border-ucl-gold/30 bg-ucl-bg/85 px-3 py-1.5 text-xs font-semibold text-ucl-gold">
+                <div className="rounded border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-xs">
                   Highlighting {user.favoriteClub}
                 </div>
               )}
@@ -176,8 +176,8 @@ export default function Fixtures() {
                     onClick={() => setStage(item)}
                     className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       stage === item
-                        ? "border-ucl-gold bg-ucl-gold text-ucl-bg"
-                        : "border-ucl-border bg-ucl-surface text-slate-300 hover:border-slate-500 hover:text-white"
+                        ? "border-ucl-accent bg-ucl-accent text-white"
+                        : "border-ucl-border bg-ucl-surface text-ucl-muted hover:border-ucl-muted hover:text-ucl-text"
                     }`}
                   >
                     {item}
@@ -197,8 +197,8 @@ export default function Fixtures() {
                     onClick={() => setStatusFilter(item)}
                     className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       statusFilter === item
-                        ? "border-slate-400 bg-ucl-surface-elevated text-white"
-                        : "border-ucl-border bg-ucl-surface text-slate-400 hover:text-white"
+                        ? "border-ucl-accent bg-ucl-accent/10 text-ucl-accent"
+                        : "border-ucl-border bg-ucl-surface text-ucl-muted hover:text-ucl-text"
                     }`}
                   >
                     {item}
@@ -209,13 +209,13 @@ export default function Fixtures() {
           </div>
         </div>
 
-        <div className="mt-6 divide-y divide-ucl-border overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">
+        <div className="mt-6 divide-y divide-ucl-border overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface shadow-[0_1px_2px_rgba(21,23,28,0.04)]">
           {loading ? (
-            <p className="p-8 text-center text-xs text-slate-400">
+            <p className="p-8 text-center text-xs text-ucl-muted">
               Loading fixtures from PostgreSQL...
             </p>
           ) : fixtures.length === 0 ? (
-            <p className="p-8 text-center text-xs text-slate-400">
+            <p className="p-8 text-center text-xs text-ucl-muted">
               No fixtures match the selected filters.
             </p>
           ) : (
@@ -228,54 +228,54 @@ export default function Fixtures() {
               return (
                 <div
                   key={fx.id}
-                  className={`px-5 py-4 transition-colors hover:bg-white/[0.02] ${
-                    isFavoriteTie ? "border-l-2 border-l-ucl-gold" : ""
+                  className={`px-5 py-4 transition-colors hover:bg-ucl-surface-muted ${
+                    isFavoriteTie ? "border-l-3 border-l-ucl-accent bg-ucl-accent/[0.02]" : ""
                   }`}
                 >
                   <div className="grid items-center gap-4 md:grid-cols-12">
                     <div className="flex items-center justify-between gap-2 text-xs md:col-span-3 md:flex-col md:items-start">
-                      <span className="font-bold tracking-wider text-ucl-gold uppercase">
+                      <span className="font-bold tracking-wider text-ucl-accent uppercase">
                         {fx.stage}
                       </span>
-                      <span className="text-slate-400 tabular-nums">
+                      <span className="text-ucl-muted tabular-nums">
                         {fx.matchDate} &bull; {fx.kickoff}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3 tabular-nums md:col-span-5">
                       <div className="flex flex-1 items-center justify-end gap-2 text-right">
-                        <span className="text-sm font-semibold text-white">
+                        <span className="text-sm font-semibold text-ucl-text">
                           {fx.homeClub}
                         </span>
-                        <span className="inline-flex w-10 justify-center rounded border border-ucl-border bg-ucl-bg py-0.5 text-[10px] font-bold text-slate-300">
+                        <span className="inline-flex w-10 justify-center rounded border border-ucl-border bg-ucl-bg py-0.5 text-[10px] font-bold text-ucl-accent">
                           {fx.homeCode}
                         </span>
                       </div>
 
-                      <div className="min-w-20 rounded border border-ucl-border bg-ucl-bg px-3 py-1.5 text-center text-sm font-extrabold text-ucl-gold">
+                      <div className="min-w-20 rounded border border-ucl-border bg-ucl-bg px-3 py-1.5 text-center text-sm font-extrabold text-ucl-accent">
                         {fx.status === "Upcoming"
                           ? "vs"
                           : `${fx.homeScore} - ${fx.awayScore}`}
                       </div>
 
                       <div className="flex flex-1 items-center gap-2 text-left">
-                        <span className="inline-flex w-10 justify-center rounded border border-ucl-border bg-ucl-bg py-0.5 text-[10px] font-bold text-slate-300">
+                        <span className="inline-flex w-10 justify-center rounded border border-ucl-border bg-ucl-bg py-0.5 text-[10px] font-bold text-ucl-accent">
                           {fx.awayCode}
                         </span>
-                        <span className="text-sm font-semibold text-white">
+                        <span className="text-sm font-semibold text-ucl-text">
                           {fx.awayClub}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 md:col-span-4 md:justify-end">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ucl-muted md:col-span-4 md:justify-end">
                       <span>{fx.venue}</span>
                       {fx.hasBrief && (
                         <a
                           href={fixtureBriefUrl(fx.id)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded border border-ucl-gold/40 bg-ucl-gold/10 px-2 py-0.5 text-[10px] font-bold text-ucl-gold hover:bg-ucl-gold/20"
+                          className="inline-flex items-center gap-1 rounded border border-ucl-accent/30 bg-ucl-accent/8 px-2 py-0.5 text-[10px] font-bold text-ucl-accent hover:bg-ucl-accent/15"
                         >
                           <FileText className="h-3 w-3" aria-hidden="true" />
                           <span>Brief PDF</span>
@@ -284,10 +284,10 @@ export default function Fixtures() {
                       <span
                         className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
                           fx.status === "Full Time"
-                            ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                            ? "border-emerald-300 bg-emerald-50 text-emerald-800"
                             : fx.status === "Live"
-                              ? "border-red-500/40 bg-red-500/10 text-red-300"
-                              : "border-ucl-border bg-ucl-bg text-slate-300"
+                              ? "border-red-200 bg-red-50 text-ucl-live"
+                              : "border-ucl-border bg-ucl-bg text-ucl-muted"
                         }`}
                       >
                         {fx.status === "Full Time"
@@ -300,7 +300,7 @@ export default function Fixtures() {
                   </div>
 
                   {isAdmin && (
-                    <div className="mt-3 flex flex-col justify-between gap-3 border-t border-ucl-border/70 pt-3 sm:flex-row sm:items-center">
+                    <div className="mt-3 flex flex-col justify-between gap-3 border-t border-ucl-border pt-3 sm:flex-row sm:items-center">
                       <BriefUploader fixture={fx} onChange={replaceFixture} />
 
                       <div className="flex items-center gap-1.5">
@@ -309,14 +309,14 @@ export default function Fixtures() {
                             <button
                               type="button"
                               onClick={() => handleDelete(fx)}
-                              className="rounded border border-red-500/50 bg-red-500/20 px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-500/30 cursor-pointer"
+                              className="rounded border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-bold text-ucl-live hover:bg-red-100 cursor-pointer"
                             >
                               Confirm Delete
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded border border-ucl-border px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-white/5 cursor-pointer"
+                              className="rounded border border-ucl-border px-2.5 py-1 text-[11px] font-semibold text-ucl-muted hover:bg-ucl-surface-muted hover:text-ucl-text cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -326,7 +326,7 @@ export default function Fixtures() {
                             <button
                               type="button"
                               onClick={() => openForm(fx)}
-                              className="inline-flex items-center gap-1 rounded border border-ucl-border px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-ucl-gold/50 hover:text-ucl-gold cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded border border-ucl-border px-2.5 py-1 text-[11px] font-semibold text-ucl-text hover:border-ucl-accent/50 hover:text-ucl-accent cursor-pointer"
                             >
                               <Pencil className="h-3 w-3" aria-hidden="true" />
                               <span>Edit</span>
@@ -334,7 +334,7 @@ export default function Fixtures() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(fx.id)}
-                              className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2.5 py-1 text-[11px] font-semibold text-red-300 hover:bg-red-500/15 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-ucl-live hover:bg-red-50 cursor-pointer"
                             >
                               <Trash2 className="h-3 w-3" aria-hidden="true" />
                               <span>Delete</span>

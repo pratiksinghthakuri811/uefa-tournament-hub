@@ -4,17 +4,17 @@ import Button from "../ui/Button";
 
 export default function CallToAction() {
   return (
-    <section className="pb-14 sm:pb-16">
+    <section className="pb-16 sm:pb-20">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-ucl-gold/30 bg-ucl-surface px-6 py-8 sm:flex-row sm:items-center sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-ucl-border border-l-4 border-l-ucl-accent bg-ucl-surface px-6 py-8 shadow-[0_1px_2px_rgba(21,23,28,0.04)] sm:flex-row sm:items-center sm:px-8">
           <div className="max-w-xl">
-            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-ucl-accent uppercase">
               Matchday Access
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
+            <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ucl-text sm:text-[1.75rem]">
               Ready to step into the Broadcast Room?
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="mt-1.5 text-xs leading-relaxed text-ucl-muted sm:text-sm">
               Sign in as a fan to explore the PostgreSQL Clubs Directory, or use
               your administrator account to manage clubs and user roles.
             </p>

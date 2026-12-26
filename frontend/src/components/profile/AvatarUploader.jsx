@@ -94,7 +94,7 @@ export default function AvatarUploader() {
           <img
             src={preview}
             alt="Preview of selected profile picture"
-            className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-ucl-gold"
+            className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-ucl-accent"
           />
         ) : (
           <Avatar user={user} size="lg" />
@@ -105,13 +105,13 @@ export default function AvatarUploader() {
             <span
               className={`inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
                 isAdmin
-                  ? "border-ucl-border bg-ucl-bg text-slate-300"
-                  : "border-ucl-gold/40 bg-ucl-gold/10 text-ucl-gold"
+                  ? "border-ucl-border bg-ucl-bg text-ucl-muted"
+                  : "border-ucl-accent/35 bg-ucl-accent/10 text-ucl-accent"
               }`}
             >
               {isAdmin ? "Optional for Admin" : "Required for Fans"}
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-ucl-muted">
               JPG, PNG, or WebP &bull; Max 2 MB
             </span>
           </div>
@@ -122,7 +122,7 @@ export default function AvatarUploader() {
             accept="image/jpeg,image/png,image/webp"
             onChange={handleChoose}
             aria-label="Choose a profile picture"
-            className="block w-full text-xs text-slate-300 file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-ucl-border file:bg-ucl-input file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:border-ucl-gold/60 hover:file:text-ucl-gold"
+            className="block w-full text-xs text-ucl-muted file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-ucl-border file:bg-ucl-surface file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-ucl-text hover:file:border-ucl-accent/70 hover:file:text-ucl-accent"
           />
         </div>
       </div>
@@ -146,7 +146,7 @@ export default function AvatarUploader() {
         )}
 
         {!isAdmin && (
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-ucl-muted">
             Fans must keep a profile picture active. Upload a new image to replace it.
           </p>
         )}
