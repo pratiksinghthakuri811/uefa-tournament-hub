@@ -4,28 +4,28 @@ import Container from "../layout/Container";
 
 const GALLERY_FRAMES = [
   {
-    src: "/gallery/stadium-night.jpg",
-    code: "CAM 01",
-    title: "Floodlight Kickoff",
-    subtitle: "Elevated stadium sweep moments before the anthem sounds",
+    src: "/gallery/player-suarez.jpg",
+    code: "SCP • #97",
+    title: "Luis Suárez",
+    subtitle: "Sporting CP forward celebrating under the European floodlights",
   },
   {
-    src: "/gallery/tunnel-walkout.jpg",
-    code: "CAM 02",
-    title: "Players' Tunnel",
-    subtitle: "Matchnight walkout corridor illuminated ahead of Round of 16",
+    src: "/gallery/player-mbappe.jpg",
+    code: "RMA • #9",
+    title: "Kylian Mbappé",
+    subtitle: "Real Madrid forward leading the knockout attack",
   },
   {
-    src: "/gallery/matchnight-pitch.jpg",
-    code: "CAM 03",
-    title: "Center Circle Turf",
-    subtitle: "Pitch-side macro capture on a rain-slicked European evening",
+    src: "/gallery/player-raphinha.jpg",
+    code: "FCB • #11",
+    title: "Raphinha",
+    subtitle: "FC Barcelona winger in Champions League form",
   },
   {
-    src: "/gallery/broadcast-desk.jpg",
-    code: "CAM 04",
-    title: "Broadcast Studio",
-    subtitle: "Glass-fronted commentary suite overlooking the knockout arena",
+    src: "/gallery/player-haaland.jpg",
+    code: "MCI • #9",
+    title: "Erling Haaland",
+    subtitle: "Manchester City striker celebrating a matchnight goal",
   },
 ];
 
@@ -35,56 +35,56 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-16 border-t border-ucl-border bg-ucl-surface/35 py-14 sm:py-16"
+      className="scroll-mt-16 border-t border-ucl-border bg-ucl-surface-muted py-16 sm:py-20"
     >
       <Container>
         <div className="flex flex-col justify-between gap-3 border-b border-ucl-border pb-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-ucl-accent uppercase">
               Matchnight Photography
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ucl-text sm:text-3xl">
               Around the European Arenas
             </h2>
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-slate-400">
+          <p className="max-w-md text-xs leading-relaxed text-ucl-muted sm:text-sm">
             Select any broadcast feed frame to inspect full-resolution stadium
             and matchnight imagery.
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {GALLERY_FRAMES.map((frame) => (
             <button
               key={frame.src}
               type="button"
               onClick={() => setActiveFrame(frame)}
-              className="group overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface text-left transition-colors hover:border-ucl-gold/50 cursor-pointer"
+              className="group overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface text-left shadow-[0_1px_2px_rgba(21,23,28,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ucl-accent/45 hover:shadow-[0_8px_20px_-6px_rgba(19,41,75,0.12)] cursor-pointer"
             >
-              <div className="relative aspect-3/2 w-full overflow-hidden bg-ucl-bg">
+              <div className="relative aspect-4/5 w-full overflow-hidden bg-ucl-bg">
                 <img
                   src={frame.src}
                   alt={frame.title}
                   width="900"
-                  height="600"
+                  height="1125"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg/80 via-transparent to-transparent" />
-                <div className="absolute top-2.5 left-2.5 rounded border border-ucl-border bg-ucl-bg/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-ucl-gold uppercase">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                <div className="absolute top-2.5 left-2.5 rounded border border-ucl-border bg-ucl-surface/95 px-2 py-0.5 text-[10px] font-bold tracking-wider text-ucl-accent uppercase shadow-xs">
                   {frame.code}
                 </div>
-                <div className="absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded border border-ucl-border bg-ucl-bg/85 text-slate-200 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded border border-ucl-border bg-ucl-surface/95 text-ucl-text opacity-0 shadow-xs transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               </div>
 
-              <div className="p-3.5">
-                <h3 className="text-sm font-bold text-white group-hover:text-ucl-gold">
+              <div className="p-4">
+                <h3 className="text-sm font-bold text-ucl-text transition-colors group-hover:text-ucl-accent">
                   {frame.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-ucl-muted">
                   {frame.subtitle}
                 </p>
               </div>
@@ -99,18 +99,18 @@ export default function Gallery() {
           aria-modal="true"
           aria-label={activeFrame.title}
           onClick={() => setActiveFrame(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface"
+            className="w-full max-w-4xl overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-ucl-border px-4 py-3">
+            <div className="flex items-center justify-between border-b border-ucl-border px-5 py-3.5">
               <div>
-                <p className="text-[10px] font-bold tracking-widest text-ucl-gold uppercase">
+                <p className="text-[10px] font-bold tracking-widest text-ucl-accent uppercase">
                   {activeFrame.code} &bull; Broadcast Feed
                 </p>
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-sm font-bold text-ucl-text">
                   {activeFrame.title}
                 </h3>
               </div>
@@ -118,7 +118,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => setActiveFrame(null)}
                 aria-label="Close image preview"
-                className="inline-flex h-8 w-8 items-center justify-center rounded border border-ucl-border text-slate-300 hover:text-white cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-ucl-border text-ucl-muted transition-colors hover:bg-ucl-surface-muted hover:text-ucl-text cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -126,9 +126,9 @@ export default function Gallery() {
             <img
               src={activeFrame.src}
               alt={activeFrame.title}
-              className="aspect-3/2 w-full object-cover"
+              className="max-h-[75vh] w-full bg-ucl-bg object-contain"
             />
-            <p className="border-t border-ucl-border px-4 py-3 text-xs text-slate-300">
+            <p className="border-t border-ucl-border bg-ucl-surface-muted px-5 py-3 text-xs text-ucl-muted">
               {activeFrame.subtitle}
             </p>
           </div>

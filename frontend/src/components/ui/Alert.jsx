@@ -1,7 +1,7 @@
 const styles = {
-  error: "border-red-500/40 bg-red-500/10 text-red-300",
-  success: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
-  info: "border-ucl-gold/40 bg-ucl-gold/10 text-ucl-gold",
+  error: "border-red-200 bg-red-50 text-ucl-live",
+  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  info: "border-ucl-accent/20 bg-ucl-accent/5 text-ucl-accent",
 };
 
 export default function Alert({ type = "error", children }) {
@@ -10,7 +10,7 @@ export default function Alert({ type = "error", children }) {
   return (
     <div
       role="alert"
-      className={`rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${styles[type]}`}
+      className={`rounded-lg border px-3.5 py-2.5 text-sm leading-relaxed ${styles[type]}`}
     >
       {children}
     </div>

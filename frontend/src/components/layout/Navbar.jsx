@@ -13,6 +13,11 @@ const publicLinks = [
   { label: "Trivia", to: "/trivia" },
 ];
 
+const navLinkBase =
+  "rounded-md px-3 py-1.5 text-sm font-medium transition-colors";
+const navLinkActive = "text-ucl-accent bg-ucl-accent/[0.08] font-semibold";
+const navLinkIdle = "text-ucl-muted hover:text-ucl-text hover:bg-ucl-surface-muted";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -43,24 +48,22 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-ucl-border bg-ucl-bg/95 backdrop-blur-sm">
-      <Container className="flex h-14 items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 border-b border-ucl-border bg-ucl-surface/95 backdrop-blur-sm">
+      <Container className="flex h-16 items-center justify-between gap-4">
         <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
           <BrandLogo />
         </Link>
 
         {isAuthPage ? (
-          <div className="flex items-center gap-2 text-xs sm:text-sm">
-            <span className="text-slate-400">
-              {isLoginPage ? "New to the hub?" : "Already registered?"}
-            </span>
+          <p className="text-sm text-ucl-muted">
+            {isLoginPage ? "No account? " : "Already have one? "}
             <Link
               to={isLoginPage ? "/register" : "/login"}
-              className="font-semibold text-ucl-gold transition-colors hover:text-ucl-gold-hover"
+              className="font-medium text-ucl-accent hover:underline underline-offset-4"
             >
-              {isLoginPage ? "Create Account" : "Sign In"}
+              {isLoginPage ? "Create one" : "Sign in"}
             </Link>
-          </div>
+          </p>
         ) : (
           <>
             <nav
@@ -72,11 +75,7 @@ export default function Navbar() {
                   key={link.to}
                   to={link.to}
                   className={({ isActive }) =>
-                    `rounded-md px-2.5 py-1.5 text-xs font-semibold tracking-wide uppercase transition-colors ${
-                      isActive
-                        ? "bg-ucl-surface-elevated text-ucl-gold"
-                        : "text-slate-300 hover:bg-white/5 hover:text-white"
-                    }`
+                    `${navLinkBase} ${isActive ? navLinkActive : navLinkIdle}`
                   }
                 >
                   {link.label}
@@ -84,29 +83,23 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="hidden items-center gap-2.5 lg:flex">
+            <div className="hidden items-center gap-2 lg:flex">
               {user ? (
                 <>
                   <Link
                     to="/profile"
-                    className="flex items-center gap-2 rounded-md border border-ucl-border bg-ucl-surface px-2 py-1 transition-colors hover:border-ucl-gold/50"
+                    className="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-ucl-muted transition-colors hover:text-ucl-text"
                   >
                     <Avatar user={user} size="xs" />
-                    <span
-                      className={`text-[10px] font-bold tracking-wider uppercase ${
-                        isAdmin ? "text-ucl-gold" : "text-slate-300"
-                      }`}
-                    >
-                      {user.role}
-                    </span>
+                    <span>{user.name ?? user.role}</span>
                   </Link>
                   <Button
                     type="button"
                     variant="outline"
-                    className="min-h-9 px-3 text-xs"
+                    className="min-h-9 px-3 text-sm"
                     onClick={handleLogout}
                   >
-                    Sign Out
+                    Sign out
                   </Button>
                 </>
               ) : (
@@ -115,16 +108,16 @@ export default function Navbar() {
                     as={Link}
                     to="/login"
                     variant="ghost"
-                    className="min-h-9 px-3 text-xs"
+                    className="min-h-9 px-3 text-sm"
                   >
-                    Sign In
+                    Sign in
                   </Button>
                   <Button
                     as={Link}
                     to="/register"
-                    className="min-h-9 px-3.5 text-xs"
+                    className="min-h-9 px-3.5 text-sm"
                   >
-                    Create Account
+                    Create account
                   </Button>
                 </>
               )}
@@ -132,10 +125,10 @@ export default function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ucl-border text-slate-200 transition-colors hover:bg-white/5 lg:hidden cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ucl-border text-ucl-text transition-colors hover:bg-ucl-surface-muted lg:hidden cursor-pointer"
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={open ? "Close menu" : "Open menu"}
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -150,39 +143,35 @@ export default function Navbar() {
               <Link
                 to="/profile"
                 onClick={() => setOpen(false)}
-                className="mb-2 flex items-center gap-2.5 rounded-md border border-ucl-border bg-ucl-bg px-3 py-2"
+                className="mb-2 flex items-center gap-2.5 rounded-md border border-ucl-border px-3 py-2"
               >
                 <Avatar user={user} size="sm" />
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">
+                  <p className="truncate text-sm font-medium text-ucl-text">
                     {user.name}
                   </p>
-                  <p className="text-[10px] font-bold tracking-wider text-ucl-gold uppercase">
-                    {user.role}
-                  </p>
+                  <p className="text-xs text-ucl-muted">{user.role}</p>
                 </div>
               </Link>
             )}
+
             {navItems.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-xs font-semibold tracking-wide uppercase ${
-                    isActive
-                      ? "bg-ucl-surface-elevated text-ucl-gold"
-                      : "text-slate-200 hover:bg-white/5"
-                  }`
+                  `${navLinkBase} py-2 ${isActive ? navLinkActive : navLinkIdle}`
                 }
               >
                 {link.label}
               </NavLink>
             ))}
+
             <div className="mt-2 flex flex-col gap-2 border-t border-ucl-border pt-3">
               {user ? (
                 <Button type="button" variant="outline" onClick={handleLogout}>
-                  Sign Out ({user.role})
+                  Sign out
                 </Button>
               ) : (
                 <>
@@ -192,14 +181,14 @@ export default function Navbar() {
                     variant="secondary"
                     onClick={() => setOpen(false)}
                   >
-                    Sign In
+                    Sign in
                   </Button>
                   <Button
                     as={Link}
                     to="/register"
                     onClick={() => setOpen(false)}
                   >
-                    Create Account
+                    Create account
                   </Button>
                 </>
               )}

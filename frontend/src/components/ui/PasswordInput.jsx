@@ -17,7 +17,7 @@ export default function PasswordInput({
       {(label || rightLabel) && (
         <div className="flex items-center justify-between gap-2">
           {label && (
-            <label htmlFor={id} className="text-xs font-medium text-slate-300">
+            <label htmlFor={id} className="text-xs font-medium text-ucl-text">
               {label}
             </label>
           )}
@@ -26,15 +26,15 @@ export default function PasswordInput({
       )}
       <div className="relative flex items-center">
         <Lock
-          className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400"
+          className="pointer-events-none absolute left-3.5 h-4 w-4 text-ucl-muted"
           aria-hidden="true"
         />
         <input
           id={id}
           type={visible ? "text" : "password"}
           aria-invalid={error ? "true" : "false"}
-          className={`min-h-11 w-full rounded-lg border bg-ucl-input pl-10 pr-11 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-500 focus:border-ucl-gold focus:ring-2 focus:ring-ucl-gold/20 ${
-            error ? "border-red-500" : "border-ucl-border"
+          className={`min-h-11 w-full rounded-lg border bg-ucl-surface pl-10 pr-11 text-sm text-ucl-text outline-none transition-colors placeholder:text-ucl-muted/70 focus:border-ucl-accent focus:ring-2 focus:ring-ucl-accent/15 ${
+            error ? "border-ucl-live" : "border-ucl-border"
           } ${className}`}
           {...props}
         />
@@ -42,7 +42,7 @@ export default function PasswordInput({
           type="button"
           onClick={() => setVisible((prev) => !prev)}
           aria-label={visible ? "Hide password" : "Show password"}
-          className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/5 hover:text-slate-200 cursor-pointer"
+          className="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-md text-ucl-muted transition-colors hover:bg-ucl-surface-muted hover:text-ucl-text cursor-pointer"
         >
           {visible ? (
             <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -51,8 +51,8 @@ export default function PasswordInput({
           )}
         </button>
       </div>
-      {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {hint && !error && <p className="text-xs text-ucl-muted">{hint}</p>}
+      {error && <p className="text-xs text-ucl-live">{error}</p>}
     </div>
   );
 }

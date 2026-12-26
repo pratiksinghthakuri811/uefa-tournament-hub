@@ -61,42 +61,42 @@ export default function AdminUsers() {
       <Container>
         <div className="flex flex-col justify-between gap-4 border-b border-ucl-border pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+            <p className="text-xs font-bold tracking-[0.16em] text-ucl-accent uppercase">
               RBAC Control Plane // Admin Only
             </p>
-            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ucl-text sm:text-3xl">
               User &amp; Role Management
             </h1>
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+            <p className="mt-1 text-xs text-ucl-muted sm:text-sm">
               Inspect registered accounts, verify avatar uploads, and promote or
-              demote clearance between <span className="text-slate-200">fan</span>{" "}
-              and <span className="text-ucl-gold">admin</span>.
+              demote clearance between <span className="text-ucl-text">fan</span>{" "}
+              and <span className="text-ucl-accent">admin</span>.
             </p>
           </div>
         </div>
 
         <div className="mt-5 grid grid-cols-3 divide-x divide-ucl-border rounded-lg border border-ucl-border bg-ucl-surface text-xs tabular-nums">
           <div className="px-4 py-3">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold text-ucl-muted uppercase">
               Total Accounts
             </p>
-            <p className="mt-1 text-lg font-extrabold text-white">
+            <p className="mt-1 text-lg font-extrabold text-ucl-text">
               {users.length}
             </p>
           </div>
           <div className="px-4 py-3">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold text-ucl-muted uppercase">
               Administrators
             </p>
-            <p className="mt-1 text-lg font-extrabold text-ucl-gold">
+            <p className="mt-1 text-lg font-extrabold text-ucl-accent">
               {adminCount}
             </p>
           </div>
           <div className="px-4 py-3">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase">
+            <p className="text-[11px] font-semibold text-ucl-muted uppercase">
               Supporters (Fan)
             </p>
-            <p className="mt-1 text-lg font-extrabold text-white">
+            <p className="mt-1 text-lg font-extrabold text-ucl-text">
               {fanCount}
             </p>
           </div>
@@ -121,17 +121,17 @@ export default function AdminUsers() {
 
         <div className="mt-5 overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface">
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-400">
+            <div className="p-8 text-center text-xs text-ucl-muted">
               Loading accounts...
             </div>
           ) : filteredUsers.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-400">
+            <div className="p-8 text-center text-xs text-ucl-muted">
               No matching accounts found.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-ucl-border bg-ucl-bg text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                <thead className="border-b border-ucl-border bg-ucl-bg text-[11px] font-bold tracking-wider text-ucl-muted uppercase">
                   <tr>
                     <th className="px-4 py-3">ID</th>
                     <th className="px-4 py-3">User</th>
@@ -151,40 +151,40 @@ export default function AdminUsers() {
                     return (
                       <tr
                         key={account.id}
-                        className="transition-colors hover:bg-white/[0.02]"
+                        className="transition-colors hover:bg-ucl-surface-muted"
                       >
-                        <td className="px-4 py-3 font-bold text-slate-500">
+                        <td className="px-4 py-3 font-bold text-ucl-muted">
                           #{account.id}
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
                             <Avatar user={account} size="sm" />
                             <div>
-                              <p className="text-sm font-semibold text-white">
+                              <p className="text-sm font-semibold text-ucl-text">
                                 {account.name}{" "}
                                 {isSelf && (
-                                  <span className="ml-1 text-[10px] font-bold text-ucl-gold uppercase">
+                                  <span className="ml-1 text-[10px] font-bold text-ucl-accent uppercase">
                                     (You)
                                   </span>
                                 )}
                               </p>
-                              <p className="text-[11px] text-slate-400">
+                              <p className="text-[11px] text-ucl-muted">
                                 {account.email}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="hidden px-4 py-3 text-slate-300 sm:table-cell">
+                        <td className="hidden px-4 py-3 text-ucl-muted sm:table-cell">
                           {account.favoriteClub || "—"}
                         </td>
                         <td className="hidden px-4 py-3 md:table-cell">
                           <span
                             className={`text-[10px] font-bold uppercase ${
                               account.avatarPath
-                                ? "text-emerald-400"
+                                ? "text-emerald-700"
                                 : account.role === "admin"
-                                  ? "text-slate-400"
-                                  : "text-red-400"
+                                  ? "text-ucl-muted"
+                                  : "text-ucl-live"
                             }`}
                           >
                             {account.avatarPath
@@ -198,8 +198,8 @@ export default function AdminUsers() {
                           <span
                             className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-bold uppercase ${
                               account.role === "admin"
-                                ? "border-ucl-gold/40 bg-ucl-gold/10 text-ucl-gold"
-                                : "border-ucl-border bg-ucl-bg text-slate-300"
+                                ? "border-ucl-accent/35 bg-ucl-accent/10 text-ucl-accent"
+                                : "border-ucl-border bg-ucl-bg text-ucl-muted"
                             }`}
                           >
                             {account.role}
@@ -210,7 +210,7 @@ export default function AdminUsers() {
                             type="button"
                             disabled={isSelf || updatingId === account.id}
                             onClick={() => handleRoleChange(account, nextRole)}
-                            className="rounded border border-ucl-border bg-ucl-input px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition-colors hover:border-ucl-gold/50 hover:text-ucl-gold disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                            className="rounded border border-ucl-border bg-ucl-surface px-3 py-1.5 text-[11px] font-semibold text-ucl-text transition-colors hover:border-ucl-accent/60 hover:text-ucl-accent disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
                           >
                             {isSelf
                               ? "Active Admin"

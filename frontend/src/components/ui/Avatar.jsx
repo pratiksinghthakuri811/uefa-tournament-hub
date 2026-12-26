@@ -37,7 +37,7 @@ export default function Avatar({ user, size = "md", className = "" }) {
   return (
     <div
       aria-label={`${name} profile initials`}
-      className={`flex shrink-0 items-center justify-center rounded-full border border-ucl-gold/40 bg-ucl-gold/10 font-bold text-ucl-gold ${SIZES[size]} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full border border-ucl-accent/30 bg-ucl-accent/10 font-bold text-ucl-accent ${SIZES[size]} ${className}`}
     >
       {initials || "UH"}
     </div>

@@ -71,10 +71,10 @@ export default function DossierUploader({ club, onChange }) {
   return (
     <div className="space-y-2.5 border-t border-ucl-border pt-4">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-semibold text-slate-200">Scouting Dossier PDF</span>
+        <span className="font-semibold text-ucl-text">Scouting Dossier PDF</span>
         <span
           className={`text-[10px] font-bold uppercase ${
-            club.hasDossier ? "text-emerald-400" : "text-slate-500"
+            club.hasDossier ? "text-emerald-700" : "text-ucl-muted"
           }`}
         >
           {club.hasDossier ? "Uploaded" : "None"}
@@ -90,7 +90,7 @@ export default function DossierUploader({ club, onChange }) {
         accept="application/pdf"
         onChange={handleChoose}
         aria-label={`Upload scouting dossier PDF for ${club.name}`}
-        className="block w-full text-[11px] text-slate-300 file:mr-3 file:cursor-pointer file:rounded file:border file:border-ucl-border file:bg-ucl-input file:px-3 file:py-1.5 file:text-[11px] file:font-semibold file:text-white hover:file:border-ucl-gold/50 hover:file:text-ucl-gold"
+        className="block w-full text-[11px] text-ucl-muted file:mr-3 file:cursor-pointer file:rounded file:border file:border-ucl-border file:bg-ucl-surface file:px-3 file:py-1.5 file:text-[11px] file:font-semibold file:text-ucl-text hover:file:border-ucl-accent/60 hover:file:text-ucl-accent"
       />
 
       <div className="flex flex-wrap gap-2">

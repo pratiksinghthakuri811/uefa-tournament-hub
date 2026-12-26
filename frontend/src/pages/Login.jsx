@@ -9,13 +9,7 @@ import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
-import loginHero from "../assets/login-hero.jpg";
-
-const promoStats = [
-  { value: "140", label: "Top Goals" },
-  { value: "15", label: "Club Record" },
-  { value: "05", label: "Trivia Qs" },
-];
+import ronaldoCutout from "../assets/ronaldo-cutout.png";
 
 export default function Login() {
   const { login } = useAuth();
@@ -68,41 +62,12 @@ export default function Login() {
     <section className="flex min-h-[calc(100vh-8.5rem)] items-center py-10 sm:py-12">
       <Container>
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="relative overflow-hidden rounded-lg border border-ucl-border bg-ucl-surface lg:col-span-6">
-            <div className="relative min-h-[380px] sm:min-h-[460px]">
-              <img
-                src={loginHero}
-                alt="Cristiano Ronaldo holding the UEFA Champions League trophy"
-                className="absolute inset-0 h-full w-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ucl-bg via-ucl-bg/70 to-ucl-bg/15" />
-
-              <div className="relative flex h-full min-h-[380px] flex-col justify-end p-6 sm:min-h-[460px] sm:p-7">
-                <div className="border-l-4 border-ucl-gold pl-4">
-                  <p className="text-[11px] font-bold tracking-widest text-ucl-gold uppercase">
-                    Authenticated Session
-                  </p>
-                  <h2 className="mt-1 text-2xl font-extrabold leading-tight text-white">
-                    European Glory, Tracked.
-                  </h2>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-300">
-                    Sign in to access the PostgreSQL Clubs Directory, role-based
-                    controls, and your supporter console.
-                  </p>
-                </div>
-
-                <div className="mt-5 grid grid-cols-3 divide-x divide-ucl-border border border-ucl-border bg-ucl-bg/90 tabular-nums">
-                  {promoStats.map((stat) => (
-                    <div key={stat.label} className="px-3 py-2.5">
-                      <p className="text-base font-extrabold text-ucl-gold">
-                        {stat.value}
-                      </p>
-                      <p className="text-[11px] text-slate-300">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <div className="hidden items-center justify-center lg:col-span-6 lg:flex">
+            <img
+              src={ronaldoCutout}
+              alt="Cristiano Ronaldo celebrating on a European night"
+              className="max-h-[580px] w-full object-contain drop-shadow-[0_18px_28px_rgba(19,41,75,0.18)]"
+            />
           </div>
 
           <div className="lg:col-span-6">
@@ -115,7 +80,7 @@ export default function Login() {
                   Don&apos;t have an account?{" "}
                   <Link
                     to="/register"
-                    className="font-semibold text-ucl-gold hover:text-ucl-gold-hover"
+                    className="font-semibold text-ucl-accent hover:text-ucl-accent-hover underline-offset-2 hover:underline"
                   >
                     Sign up free
                   </Link>
@@ -165,20 +130,20 @@ export default function Login() {
                           "Password recovery is handled by your hub administrator. Contact admin@uclhub.com for local resets.",
                         )
                       }
-                      className="text-xs font-medium text-ucl-gold hover:text-ucl-gold-hover cursor-pointer"
+                      className="text-xs font-semibold text-ucl-accent hover:text-ucl-accent-hover cursor-pointer"
                     >
                       Forgot password?
                     </button>
                   }
                 />
 
-                <label className="flex items-center gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
+                <label className="flex items-center gap-2.5 text-xs text-ucl-muted cursor-pointer select-none">
                   <input
                     type="checkbox"
                     name="rememberDevice"
                     checked={form.rememberDevice}
                     onChange={handleChange}
-                    className="h-4 w-4 rounded border-ucl-border bg-ucl-input accent-ucl-gold"
+                    className="h-4 w-4 rounded border-ucl-border bg-ucl-surface accent-ucl-accent"
                   />
                   <span>Keep me signed in on this device</span>
                 </label>

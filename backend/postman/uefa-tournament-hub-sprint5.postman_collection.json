@@ -4,12 +4,23 @@
     "description": "Complete Postman collection for UEFA Tournament Hub Sprint 5: System, Auth (mandatory fan profile picture), Profile (avatar replace & admin-only removal), Clubs CRUD + Follow + Scouting Dossier PDF, Fixtures CRUD + Match Brief PDF, Fan/Admin Predictions CRUD, and Admin RBAC User Management.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "authToken", "value": "" },
     { "key": "fanEmail", "value": "sprint5.fan@uclhub.com" },
     { "key": "fanPassword", "value": "Champions123" },
     { "key": "adminEmail", "value": "admin@uclhub.com" },
-    { "key": "adminPassword", "value": "AdminPass123" },
+    { "key": "adminPassword", "value": "Admin1234" },
     { "key": "clubId", "value": "1" },
     { "key": "fixtureId", "value": "5" },
     { "key": "predictionId", "value": "1" },
@@ -120,7 +131,9 @@
               "script": {
                 "exec": [
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Role is fan', () => pm.expect(pm.response.json().user.role).to.eql('fan'));"
+                  "const data = pm.response.json();",
+                  "pm.test('Role is fan', () => pm.expect(data.user.role).to.eql('fan'));",
+                  "if (data.token) pm.collectionVariables.set('authToken', data.token);"
                 ]
               }
             }
@@ -143,7 +156,9 @@
               "script": {
                 "exec": [
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Role is admin', () => pm.expect(pm.response.json().user.role).to.eql('admin'));"
+                  "const data = pm.response.json();",
+                  "pm.test('Role is admin', () => pm.expect(data.user.role).to.eql('admin'));",
+                  "if (data.token) pm.collectionVariables.set('authToken', data.token);"
                 ]
               }
             }
@@ -183,7 +198,8 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('authToken', '');"
                 ]
               }
             }
@@ -205,7 +221,8 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('authToken', '');"
                 ]
               }
             }
@@ -271,15 +288,7 @@
           ],
           "request": {
             "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/api/clubs?search=&status=All",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "clubs"],
-              "query": [
-                { "key": "search", "value": "" },
-                { "key": "status", "value": "All" }
-              ]
-            }
+            "url": "{{baseUrl}}/api/clubs?search=&status=All"
           }
         },
         {

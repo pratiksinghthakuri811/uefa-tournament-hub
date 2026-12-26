@@ -66,17 +66,17 @@ export default function Trivia() {
       <Container className="max-w-5xl">
         <div className="flex flex-col justify-between gap-3 border-b border-ucl-border pb-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-ucl-gold uppercase">
+            <p className="text-xs font-bold tracking-[0.16em] text-ucl-accent uppercase">
               Matchday Broadcast Quiz
             </p>
-            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ucl-text sm:text-3xl">
               UEFA Champions League Trivia
             </h1>
           </div>
           <div className="flex items-center gap-4 text-xs tabular-nums">
-            <span className="text-slate-400">
+            <span className="text-ucl-muted">
               Best Score:{" "}
-              <strong className="text-ucl-gold">
+              <strong className="text-ucl-accent">
                 {bestScore}/{TRIVIA_QUESTIONS.length}
               </strong>
             </span>
@@ -85,15 +85,15 @@ export default function Trivia() {
 
         {finished ? (
           <div className="mt-6 rounded-lg border border-ucl-border bg-ucl-surface p-6 sm:p-8">
-            <p className="text-xs font-bold tracking-wider text-ucl-gold uppercase">
+            <p className="text-xs font-bold tracking-wider text-ucl-accent uppercase">
               Final Whistle Summary
             </p>
-            <h2 className="mt-3 text-2xl font-extrabold text-white tabular-nums">
+            <h2 className="mt-3 text-2xl font-extrabold text-ucl-text tabular-nums">
               You scored {score} out of {TRIVIA_QUESTIONS.length}
             </h2>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-ucl-muted">
               Broadcast Rank:{" "}
-              <span className="font-bold text-ucl-gold">{rankLabel}</span>
+              <span className="font-bold text-ucl-accent">{rankLabel}</span>
             </p>
 
             <div className="mt-6">
@@ -104,26 +104,26 @@ export default function Trivia() {
             </div>
           </div>
         ) : (
-          <div className="mt-6 rounded-lg border border-ucl-border bg-ucl-surface p-6">
+          <div className="mt-6 rounded-lg border border-ucl-border bg-ucl-surface p-6 shadow-[0_1px_2px_rgba(21,23,28,0.04)]">
             <div className="flex items-center justify-between text-xs tabular-nums">
-              <span className="font-bold tracking-wider text-ucl-gold uppercase">
+              <span className="font-bold tracking-wider text-ucl-accent uppercase">
                 Question {currentIndex + 1} of {TRIVIA_QUESTIONS.length}
               </span>
-              <span className="text-slate-400">
-                Current Score: <strong className="text-white">{score}</strong>
+              <span className="text-ucl-muted">
+                Current Score: <strong className="text-ucl-text">{score}</strong>
               </span>
             </div>
 
             <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-ucl-bg">
               <div
-                className="h-full bg-ucl-gold transition-all"
+                className="h-full bg-ucl-accent transition-all"
                 style={{
                   width: `${((currentIndex + 1) / TRIVIA_QUESTIONS.length) * 100}%`,
                 }}
               />
             </div>
 
-            <h2 className="mt-5 text-lg font-bold text-white">
+            <h2 className="mt-5 text-lg font-bold text-ucl-text">
               {currentQuestion.question}
             </h2>
 
@@ -133,16 +133,16 @@ export default function Trivia() {
                 const isCorrect = idx === currentQuestion.correctIndex;
 
                 let style =
-                  "border-ucl-border bg-ucl-input text-slate-200 hover:border-slate-500";
+                  "border-ucl-border bg-ucl-surface text-ucl-text hover:border-ucl-muted";
                 if (hasAnswered) {
                   if (isCorrect) {
                     style =
-                      "border-emerald-500/50 bg-emerald-500/15 text-emerald-200";
+                      "border-emerald-400 bg-emerald-50 text-emerald-800";
                   } else if (isSelected) {
-                    style = "border-red-500/50 bg-red-500/15 text-red-200";
+                    style = "border-red-300 bg-red-50 text-ucl-live";
                   } else {
                     style =
-                      "border-ucl-border bg-ucl-bg text-slate-500 opacity-75";
+                      "border-ucl-border bg-ucl-bg text-ucl-muted opacity-75";
                   }
                 }
 
@@ -157,13 +157,13 @@ export default function Trivia() {
                     <span>{option}</span>
                     {hasAnswered && isCorrect && (
                       <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-emerald-400"
+                        className="h-4 w-4 shrink-0 text-emerald-700"
                         aria-hidden="true"
                       />
                     )}
                     {hasAnswered && isSelected && !isCorrect && (
                       <XCircle
-                        className="h-4 w-4 shrink-0 text-red-400"
+                        className="h-4 w-4 shrink-0 text-ucl-live"
                         aria-hidden="true"
                       />
                     )}
@@ -174,7 +174,7 @@ export default function Trivia() {
 
             {hasAnswered && (
               <div className="mt-5 flex flex-col justify-between gap-4 border-t border-ucl-border pt-4 sm:flex-row sm:items-center">
-                <p className="text-xs leading-relaxed text-slate-300">
+                <p className="text-xs leading-relaxed text-ucl-muted">
                   {currentQuestion.fact}
                 </p>
                 <Button

@@ -6,13 +6,13 @@ export default function NotFound() {
   return (
     <section className="flex min-h-[65vh] items-center py-16">
       <Container className="text-center">
-        <p className="text-sm font-bold tracking-[0.2em] text-ucl-gold uppercase">
+        <p className="text-sm font-bold tracking-[0.2em] text-ucl-accent uppercase">
           404 • Offside
         </p>
-        <h1 className="mt-3 text-4xl font-extrabold text-white sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-extrabold text-ucl-text sm:text-5xl">
           Page not found
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-slate-400">
+        <p className="mx-auto mt-3 max-w-md text-sm text-ucl-muted">
           The tournament page you&apos;re looking for doesn&apos;t exist or has
           moved.
         </p>

@@ -77,14 +77,14 @@ export default function ClubForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-ucl-gold/40 bg-ucl-surface p-5"
+      className="rounded-lg border border-ucl-accent/35 bg-ucl-surface p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ucl-border pb-3">
         <div>
-          <p className="text-[11px] font-bold tracking-wider text-ucl-gold uppercase">
+          <p className="text-[11px] font-bold tracking-wider text-ucl-accent uppercase">
             Admin CRUD Control
           </p>
-          <h2 className="text-base font-bold text-white">{title}</h2>
+          <h2 className="text-base font-bold text-ucl-text">{title}</h2>
         </div>
         <Button type="button" variant="ghost" onClick={onCancel}>
           Cancel
